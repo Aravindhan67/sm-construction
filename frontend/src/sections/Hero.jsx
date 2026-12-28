@@ -38,6 +38,7 @@ export default function Hero() {
               <House3D />
             </Suspense>
           </div>
+          <span className="hero-3d-hint">Drag to rotate 360° · Scroll to zoom</span>
         </div>
       </div>
 

@@ -215,14 +215,21 @@ p:last-child { margin-bottom: 0; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.45rem 0 1rem; }
 .hero-meta { font-size: 0.88rem; font-weight: 500; color: var(--muted); }
 
-.hero-3d { position: relative; min-height: 410px; }
+.hero-3d { position: relative; min-height: 410px; display: flex; flex-direction: column; gap: 0.45rem; }
 .hero-3d-frame {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1;
+  min-height: 390px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
-  background: #f4f3ef;
+  background: #eff1ee;
   overflow: hidden;
+}
+.hero-3d-hint {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
 }
 .house3d { position: absolute; inset: 0; cursor: grab; }
 .house3d:active { cursor: grabbing; }
@@ -869,6 +876,7 @@ p:last-child { margin-bottom: 0; }
 
   .hero-inner, .about-grid, .home-story-grid, .calc-grid, .contact-grid, .detail-hero { grid-template-columns: 1fr; }
   .hero-3d { min-height: 360px; }
+  .hero-3d-frame { min-height: 335px; }
   .modal-content-grid { grid-template-columns: 1fr; }
   .trust-grid, .card-grid, .stages-grid, .explore-grid, .reviews-grid, .gallery-grid, .breakdown-grid, .notes-list { grid-template-columns: repeat(2, 1fr); }
   .process-grid { grid-template-columns: repeat(2, 1fr); }
@@ -895,6 +903,7 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 640px) {
   .hero { padding: 1.35rem 0 1.2rem; }
   .hero-3d { min-height: 280px; }
+  .hero-3d-frame { min-height: 260px; }
   .price-strip { grid-template-columns: repeat(2, 1fr); }
   .price-strip-item { padding: 0.9rem 0.85rem; }
   .price-strip-item:nth-child(2) { border-right: 0; }
