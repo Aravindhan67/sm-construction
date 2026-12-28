@@ -12,6 +12,7 @@ import Packages from './sections/Packages.jsx';
 import CostCalculator from './sections/CostCalculator.jsx';
 import Process from './sections/Process.jsx';
 import Gallery from './sections/Gallery.jsx';
+import Reviews from './sections/Reviews.jsx';
 import Enquiry from './sections/Enquiry.jsx';
 import Footer from './sections/Footer.jsx';
 
@@ -23,6 +24,7 @@ const pageTitles = {
   '/calculator': `Cost Calculator — ${client.name}`,
   '/process': `How We Work — ${client.name}`,
   '/gallery': `Project Styles — ${client.name}`,
+  '/reviews': `Customer Reviews — ${client.name}`,
   '/contact': `Contact & Enquiry — ${client.name}`,
 };
 
@@ -63,6 +65,8 @@ export default function App() {
         return <Process />;
       case '/gallery':
         return <Gallery />;
+      case '/reviews':
+        return <Reviews />;
       case '/contact':
         return <Enquiry packageId={packageId} />;
       case '/':
@@ -72,6 +76,7 @@ export default function App() {
             <Hero />
             <TrustBar />
             <HomeOverview />
+            <Reviews />
           </>
         );
     }

@@ -1,7 +1,7 @@
 import SectionHeading from '../components/SectionHeading.jsx';
 import { Link } from '../hooks/useRouter.js';
 import { client } from '../data/siteData.js';
-import { coreValues } from '../data/guideData.js';
+import { climateTips, coreValues } from '../data/guideData.js';
 
 export default function About() {
   return (
@@ -47,6 +47,31 @@ export default function About() {
 
         <div className="sub-block">
           <SectionHeading
+            eyebrow="Practice snapshot"
+            title="Key details at a glance."
+          />
+          <dl className="snapshot-grid">
+            <div>
+              <dt>Business name</dt>
+              <dd>{client.name}</dd>
+            </div>
+            <div>
+              <dt>Also known as</dt>
+              <dd>{client.alsoKnownAs}</dd>
+            </div>
+            <div>
+              <dt>Proprietor</dt>
+              <dd>{client.proprietor}, {client.qualification}</dd>
+            </div>
+            <div>
+              <dt>Base location</dt>
+              <dd>{client.address}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="sub-block">
+          <SectionHeading
             eyebrow="Working principles"
             title="How we approach every site."
           />
@@ -56,6 +81,23 @@ export default function About() {
                 <span className="index-label">0{i + 1}</span>
                 <h3>{value.title}</h3>
                 <p>{value.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="sub-block">
+          <SectionHeading
+            eyebrow="Built for local conditions"
+            title="Climate and plot factors we plan around."
+            lede="Practical details that keep Tamil Nadu homes cooler, drier and structurally sound over decades."
+          />
+          <div className="values-grid">
+            {climateTips.map((tip, i) => (
+              <div key={tip.title} className="value-card">
+                <span className="index-label">0{i + 1}</span>
+                <h3>{tip.title}</h3>
+                <p>{tip.text}</p>
               </div>
             ))}
           </div>

@@ -1,6 +1,7 @@
 import SectionHeading from '../components/SectionHeading.jsx';
+import { Link } from '../hooks/useRouter.js';
 import { services } from '../data/siteData.js';
-import { serviceStages } from '../data/guideData.js';
+import { residentialVsCommercial, serviceDeliverables, serviceStages } from '../data/guideData.js';
 
 export default function Services() {
   return (
@@ -17,6 +18,13 @@ export default function Services() {
               <span className="index-label">0{i + 1}</span>
               <h3>{service.title}</h3>
               <p>{service.text}</p>
+              {serviceDeliverables[service.title] && (
+                <ul className="compact-list">
+                  {serviceDeliverables[service.title].map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              )}
             </article>
           ))}
         </div>
@@ -36,6 +44,38 @@ export default function Services() {
                 </ul>
               </div>
             ))}
+          </div>
+        </div>
+
+        <div className="sub-block">
+          <SectionHeading
+            eyebrow="Project comparison"
+            title="Residential vs. commercial requirements."
+            lede="How we adapt structure, layout and utilities depending on how the building will be used."
+          />
+          <div className="compare-table-wrap">
+            <table className="compare-table">
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th>Residential homes</th>
+                  <th>Commercial buildings</th>
+                </tr>
+              </thead>
+              <tbody>
+                {residentialVsCommercial.map((row) => (
+                  <tr key={row.aspect}>
+                    <td>{row.aspect}</td>
+                    <td>{row.residential}</td>
+                    <td>{row.commercial}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="inline-actions">
+            <Link className="btn btn-primary" to="/packages">Compare construction packages</Link>
+            <Link className="btn btn-outline" to="/contact">Discuss your project</Link>
           </div>
         </div>
       </div>

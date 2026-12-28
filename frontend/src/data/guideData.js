@@ -182,10 +182,201 @@ export const homeownerChecklist = [
   },
 ];
 
+export const homeConfigurations = [
+  {
+    type: '1 BHK Compact',
+    area: 750,
+    plot: 'Approx. 20×40 ft plot',
+    rooms: 'Living, kitchen, 1 bedroom, 1 bathroom, bike/compact parking',
+    fit: 'Small families, elders or rental portion',
+  },
+  {
+    type: '2 BHK Family',
+    area: 1100,
+    plot: 'Approx. 25×45 or 30×40 ft plot',
+    rooms: 'Living & dining, kitchen, pooja, 2 bedrooms, 2 bathrooms, parking',
+    fit: 'Balanced layout for everyday family living',
+  },
+  {
+    type: '3 BHK Spacious',
+    area: 1600,
+    plot: 'Approx. 30×50 or 40×40 ft plot',
+    rooms: 'Hall, dining, kitchen + utility, pooja, 3 bedrooms, 3 baths, car park',
+    fit: 'Growing families wanting generous storage and airflow',
+  },
+  {
+    type: 'Duplex (G+1)',
+    area: 2400,
+    plot: 'Approx. 30×50 ft plot (1,200 + 1,200)',
+    rooms: 'Ground living/kitchen/guest room + upper family lounge, balconies & bedrooms',
+    fit: 'Multi-generational living or future expansion',
+  },
+];
+
+export const climateTips = [
+  {
+    title: 'Heat & cross-ventilation',
+    text: 'Window alignment, sunshades (chajjas) and high-ceiling airflow help keep interiors naturally cooler through hot Tamil Nadu summers.',
+  },
+  {
+    title: 'Monsoon waterproofing',
+    text: 'Proper terrace slopes, parapet flashing, rainwater outlets and bathroom waterproofing prevent damp patches during northeast monsoon rains.',
+  },
+  {
+    title: 'Soil & footing checks',
+    text: 'Inspecting plot soil firmness and ground water level before excavation ensures the right footing depth and long-term structural stability.',
+  },
+  {
+    title: 'Smart setbacks on compact plots',
+    text: 'Balancing local setback rules with natural daylight, parking turning radius and future staircase access avoids wasted corridors.',
+  },
+];
+
+export const serviceDeliverables = {
+  'Architectural Design': [
+    '2D floor plans aligned to plot dimensions',
+    'Furniture, staircase & ventilation layout',
+    'Iterative revisions with family feedback',
+  ],
+  Construction: [
+    'RCC frame, masonry, plastering & curing',
+    'Electrical, plumbing, flooring & painting',
+    'Direct site supervision through handover',
+  ],
+  Renovation: [
+    'Structural condition & crack assessment',
+    'Additional floor, kitchen or bath upgrades',
+    'Fresh facade elevation & repainting works',
+  ],
+  'Vasthu Planning': [
+    'Entrance, kitchen & pooja room placement',
+    'Master bedroom & staircase direction check',
+    'Practical balance of tradition & daylight',
+  ],
+  'Building Promoting': [
+    'Plot utilization & floor-mix feasibility',
+    'Practical elevation & layout presentation',
+    'Guidance from raw land to finished space',
+  ],
+  'Building Designing': [
+    'Modern exterior elevations & material palette',
+    'Interior wall, ceiling & lighting coordination',
+    'Balcony, grille & compound gate styling',
+  ],
+};
+
+export const residentialVsCommercial = [
+  { aspect: 'Primary focus', residential: 'Comfort, privacy, Vasthu & daily family flow', commercial: 'Visibility, footfall, durability & easy maintenance' },
+  { aspect: 'Floor & beam span', residential: 'Room-sized spans tuned for storage & quiet bedrooms', commercial: 'Wider open spans for flexible shop or office layouts' },
+  { aspect: 'Electrical & plumbing', residential: 'Home lighting, AC points, kitchen & bath lines', commercial: 'Higher power load planning, signage & washroom access' },
+  { aspect: 'Frontage & access', residential: 'Welcoming compound, porch, parking & sit-out', commercial: 'Clear storefront glazing, ramp/steps & customer parking' },
+];
+
+export const areaMeasurementNotes = [
+  {
+    title: 'Built-up area vs. carpet area',
+    text: 'Package rates apply to built-up area — which includes usable room space (carpet area) plus inner and outer wall thickness.',
+  },
+  {
+    title: 'Balconies & sit-outs',
+    text: 'Covered balconies, utility areas and verandas are typically included in built-up measurement as agreed in the drawing sheet.',
+  },
+  {
+    title: 'Staircase & headroom',
+    text: 'Ground-to-first staircase slabs and terrace headroom room are measured explicitly so nothing feels surprising in final billing.',
+  },
+  {
+    title: 'Open terrace & OTS',
+    text: 'Open-to-sky (OTS) shafts and uncovered terrace portions are clarified separately in your written measurement sheet.',
+  },
+];
+
+export const indicativeMaterials = [
+  { item: 'Cement', detail: 'OPC / PPC grades from standard ISI-certified brands matched to RCC vs. plastering stages' },
+  { item: 'Steel (TMT)', detail: 'ISI-certified Fe500 / Fe500D grade bars sized as per structural drawing' },
+  { item: 'Aggregates & sand', detail: 'Approved M-sand / P-sand for masonry & plastering with clean blue-metal jelly' },
+  { item: 'Waterproofing', detail: 'Dedicated treatment for terrace slabs, sunken bathrooms & overhead/underground tanks' },
+];
+
+export const addOnSizingNotes = [
+  { title: 'Underground sump', note: 'Common family sizes range around 6,000–12,000 litres depending on members and water supply schedule.' },
+  { title: 'Septic tank / soak pit', note: 'Sized for household load and local ground permeability where underground drainage is not yet laid.' },
+  { title: 'Compound wall & gate', note: 'Measured per running foot of perimeter, factoring height, soil footing depth and sliding/swing gate.' },
+  { title: 'Approvals & EB', note: 'Local body / DTCP fee, temporary power during build, final 3-phase EB load and water connection.' },
+];
+
+export const paymentMilestones = [
+  { stage: '01 · Booking & drawings', share: '5–10%', detail: 'Site measurement, Vasthu floor plan, elevation finalization and written agreement.' },
+  { stage: '02 · Foundation & plinth', share: '20%', detail: 'Excavation, PCC bed, footing steel, columns up to plinth beam and soil filling.' },
+  { stage: '03 · Ground floor slab', share: '20%', detail: 'Ground columns, shuttering, reinforcement tying and roof concrete pouring.' },
+  { stage: '04 · Brickwork & plaster', share: '20%', detail: 'Outer/inner walls, lintels, electrical/plumbing chasing and smooth plastering.' },
+  { stage: '05 · Flooring & finishes', share: '20%', detail: 'Tiles, doors, windows, waterproofing, sanitary fixtures, putty and primer coat.' },
+  { stage: '06 · Final paint & handover', share: '10%', detail: 'Final paint coats, switch plates, testing, snag fixes and key handover.' },
+];
+
+export const qualityCheckpoints = [
+  {
+    title: 'Steel & shuttering inspection',
+    text: 'Verifying bar spacing, lap length, cover blocks and straight formwork before every roof or beam concrete pour.',
+  },
+  {
+    title: 'Curing discipline',
+    text: 'Keeping slabs and plastered walls consistently moist for the required curing period to build lasting strength and prevent shrinkage cracks.',
+  },
+  {
+    title: 'Concealed line pressure tests',
+    text: 'Checking water-supply lines and bathroom waterproofing before wall and floor tiles go on, avoiding costly post-finish leaks.',
+  },
+  {
+    title: 'Pre-handover walkthrough',
+    text: 'Testing every tap, switch, door latch, window slide and floor slope together before closing the project.',
+  },
+];
+
+export const galleryFeatures = {
+  'Contemporary elevation': ['Balanced vertical & horizontal fins', 'Practical sunshades & balcony depth', 'Warm, low-maintenance exterior palette'],
+  'Vasthu floor planning': ['Directional entrance, kitchen & pooja', 'Unobstructed cross-ventilation paths', 'Zero-waste corridor layouts'],
+  'Shops & commercial spaces': ['Wide clear storefront spans', 'Heavy-duty floor & washroom planning', 'Clean signage & lighting readiness'],
+  'Renovation & extensions': ['G+1 vertical load assessment', 'Modernized elevation & glazing', 'Refreshed electrical, plumbing & paint'],
+};
+
+export const designDecisions = [
+  {
+    title: 'Roof & heat protection',
+    text: 'Consider cool-roof tiles, weathering course or solar-panel provision on the terrace to keep top-floor rooms comfortable.',
+  },
+  {
+    title: 'Windows & airflow',
+    text: 'Pairing opposite-wall windows with mosquito mesh tracks supports year-round breeze and natural indoor light.',
+  },
+  {
+    title: 'Balconies & sit-outs',
+    text: 'Even a compact shaded veranda or balcony adds daily outdoor breathing room and shields exterior walls from rain.',
+  },
+  {
+    title: 'Storage & future floors',
+    text: 'Plan loft heights, kitchen utility corners and staircase extension points early so future upgrades feel effortless.',
+  },
+];
+
+export const afterEnquirySteps = [
+  { step: '01', title: 'Review your plot details', text: 'We look over your approximate area, location, floor plan goals and package interest.' },
+  { step: '02', title: 'Call or site visit', text: 'We speak directly with you to clarify Vasthu wishes, soil context, access and timeline.' },
+  { step: '03', title: 'Clear written estimate', text: 'You receive a transparent scope and cost outline before deciding on the next step.' },
+];
+
 export const faqs = [
   {
     q: 'How do I get an exact quote for my plot?',
     a: 'Share your plot dimensions, expected built-up area, number of floors and preferred package via the enquiry form, phone or WhatsApp. We will review your site requirements and provide a clear written estimate.',
+  },
+  {
+    q: 'What is the difference between built-up area and carpet area?',
+    a: 'Carpet area is the usable floor space inside the rooms, while built-up area also includes inner and outer wall thickness. Construction packages are calculated on built-up area.',
+  },
+  {
+    q: 'How do payments work during construction?',
+    a: 'Residential construction typically follows milestone-based stages — from booking and foundation through roof slab, brickwork, finishing and handover — agreed clearly in writing before work starts.',
   },
   {
     q: 'Are plan approvals, EB connections, sumps and compound walls included in the per sq.ft rate?',

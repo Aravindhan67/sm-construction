@@ -1,6 +1,6 @@
 import SectionHeading from '../components/SectionHeading.jsx';
 import { processSteps } from '../data/siteData.js';
-import { homeownerChecklist } from '../data/guideData.js';
+import { homeownerChecklist, paymentMilestones, qualityCheckpoints } from '../data/guideData.js';
 
 export default function Process() {
   return (
@@ -20,6 +20,50 @@ export default function Process() {
             </li>
           ))}
         </ol>
+
+        <div className="sub-block">
+          <SectionHeading
+            eyebrow="Quality control"
+            title="Key site inspections at every major stage."
+          />
+          <div className="values-grid">
+            {qualityCheckpoints.map((cp, i) => (
+              <div key={cp.title} className="value-card">
+                <span className="index-label">Check 0{i + 1}</span>
+                <h3>{cp.title}</h3>
+                <p>{cp.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="sub-block">
+          <SectionHeading
+            eyebrow="Payment structure"
+            title="Indicative stage-by-stage milestone guide."
+            lede="Typical residential construction release schedule — the exact milestone terms are finalized mutually in writing before starting."
+          />
+          <div className="compare-table-wrap">
+            <table className="compare-table">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Typical share</th>
+                  <th>Work completed</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paymentMilestones.map((m) => (
+                  <tr key={m.stage}>
+                    <td>{m.stage}</td>
+                    <td className="col-pop">{m.share}</td>
+                    <td>{m.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <div className="sub-block">
           <SectionHeading

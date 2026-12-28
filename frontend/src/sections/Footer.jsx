@@ -24,6 +24,7 @@ export default function Footer() {
             {packages.map((p) => (
               <li key={p.id}><Link to="/packages">{p.name} — ₹{indianNumber.format(p.price)}/sq.ft</Link></li>
             ))}
+            <li><Link to="/reviews">Customer Reviews</Link></li>
           </ul>
         </div>
         <div>

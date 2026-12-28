@@ -1,6 +1,8 @@
 import SectionHeading from '../components/SectionHeading.jsx';
 import { Link } from '../hooks/useRouter.js';
-import { homeExploreCards } from '../data/guideData.js';
+import { client } from '../data/siteData.js';
+import { homeConfigurations, homeExploreCards } from '../data/guideData.js';
+import { indianNumber } from '../utils/format.js';
 
 export default function HomeOverview() {
   return (
@@ -20,6 +22,20 @@ export default function HomeOverview() {
               title="Planned for daylight, airflow and daily life."
               lede="A well-built house stays cool in summer, brings morning light into shared rooms, and balances Vasthu principles with practical family storage and privacy."
             />
+            <div className="fact-row">
+              <div>
+                <span className="index-label">Location</span>
+                <strong>{client.area}</strong>
+              </div>
+              <div>
+                <span className="index-label">Lead</span>
+                <strong>{client.proprietor}, {client.qualification}</strong>
+              </div>
+              <div>
+                <span className="index-label">Project types</span>
+                <strong>Residential &amp; Commercial</strong>
+              </div>
+            </div>
             <div className="inline-actions">
               <Link className="btn btn-primary" to="/gallery">
                 View project styles
@@ -33,6 +49,30 @@ export default function HomeOverview() {
       </section>
 
       <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Common layouts"
+            title="Popular home configurations."
+            lede="Typical built-up area benchmarks to help you visualize plot fit before speaking with us."
+          />
+          <div className="values-grid">
+            {homeConfigurations.map((cfg) => (
+              <article key={cfg.type} className="value-card config-card">
+                <span className="index-label">~{indianNumber.format(cfg.area)} sq.ft</span>
+                <h3>{cfg.type}</h3>
+                <p className="config-plot">{cfg.plot}</p>
+                <p>{cfg.rooms}</p>
+                <p className="config-fit">{cfg.fit}</p>
+                <Link className="explore-link" to="/calculator">
+                  Estimate {cfg.type} cost →
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt">
         <div className="container">
           <SectionHeading
             eyebrow="Site directory"

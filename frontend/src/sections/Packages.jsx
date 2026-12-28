@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { packages } from '../data/siteData.js';
-import { bookingNotes, packageComparison, separateAddOns } from '../data/guideData.js';
+import {
+  areaMeasurementNotes,
+  bookingNotes,
+  indicativeMaterials,
+  packageComparison,
+  separateAddOns,
+} from '../data/guideData.js';
 import { indianNumber } from '../utils/format.js';
 
 const hasDifferences = (row) => {
@@ -97,6 +103,40 @@ export default function Packages({ onSelect }) {
           <ul className="notes-list">
             {bookingNotes.map((note) => <li key={note}>{note}</li>)}
           </ul>
+        </div>
+
+        <div className="sub-block">
+          <SectionHeading
+            eyebrow="Area calculation"
+            title="How package sq.ft is measured."
+            lede="Knowing which spaces count as built-up area avoids confusion when comparing quotes."
+          />
+          <div className="values-grid">
+            {areaMeasurementNotes.map((note, i) => (
+              <div key={note.title} className="value-card">
+                <span className="index-label">0{i + 1}</span>
+                <h3>{note.title}</h3>
+                <p>{note.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="sub-block">
+          <SectionHeading
+            eyebrow="Material standards"
+            title="Core materials reference guide."
+            lede="Typical residential reference grades — exact product brands and specifications are signed off in writing before construction starts."
+          />
+          <div className="values-grid">
+            {indicativeMaterials.map((m, i) => (
+              <div key={m.item} className="value-card">
+                <span className="index-label">0{i + 1}</span>
+                <h3>{m.item}</h3>
+                <p>{m.detail}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="sub-block">

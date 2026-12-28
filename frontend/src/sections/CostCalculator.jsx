@@ -2,7 +2,13 @@ import { useMemo, useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { AnimatedNumber } from '../components/AnimatedNumber.jsx';
 import { packages } from '../data/siteData.js';
-import { areaPresets, costBreakdown, costFactors, separateAddOns } from '../data/guideData.js';
+import {
+  addOnSizingNotes,
+  areaPresets,
+  costBreakdown,
+  costFactors,
+  separateAddOns,
+} from '../data/guideData.js';
 import { indianNumber, inr, whatsappLink } from '../utils/format.js';
 
 export default function CostCalculator({ packageId, setPackageId }) {
@@ -137,6 +143,33 @@ export default function CostCalculator({ packageId, setPackageId }) {
 
         <div className="sub-block">
           <SectionHeading
+            eyebrow="Compare all tiers"
+            title="Same area across all four packages."
+            lede={`Live comparison for ${indianNumber.format(groundArea)} sq.ft ground floor${upperArea > 0 ? ` + ${indianNumber.format(upperArea)} sq.ft upper floor` : ''}. Click any card to select that package.`}
+          />
+          <div className="values-grid">
+            {packages.map((p) => {
+              const pUpper = Math.round(p.price * 0.9);
+              const total = groundArea * p.price + upperArea * pUpper;
+              const isSelected = p.id === pkg.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`tier-compare-card ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => setPackageId(p.id)}
+                >
+                  <span className="index-label">{p.name}{isSelected ? ' · Selected' : ''}</span>
+                  <strong>{inr.format(total)}</strong>
+                  <span>₹{indianNumber.format(p.price)}/sq.ft base</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="sub-block">
+          <SectionHeading
             eyebrow="Indicative split"
             title="Typical cost breakdown."
             lede="Approximate share across work heads for planning discussions."
@@ -175,7 +208,7 @@ export default function CostCalculator({ packageId, setPackageId }) {
 
         <div className="sub-block">
           <SectionHeading
-            eyebrow="Add-ons"
+            eyebrow="Add-ons planning"
             title="Items typically quoted separately."
           />
           <div className="values-grid">
@@ -184,6 +217,9 @@ export default function CostCalculator({ packageId, setPackageId }) {
                 <span className="index-label">0{i + 1}</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
+                {addOnSizingNotes[i] && (
+                  <p className="sizing-note">{addOnSizingNotes[i].note}</p>
+                )}
               </div>
             ))}
           </div>

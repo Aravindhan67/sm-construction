@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { client, packages, services } from '../data/siteData.js';
-import { faqs } from '../data/guideData.js';
+import { afterEnquirySteps, faqs } from '../data/guideData.js';
 import { indianNumber, whatsappLink } from '../utils/format.js';
 
 function EnquiryForm({ packageId }) {
@@ -155,6 +155,22 @@ export default function Enquiry({ packageId }) {
             </dl>
           </div>
           <EnquiryForm packageId={packageId} />
+        </div>
+
+        <div className="sub-block">
+          <SectionHeading
+            eyebrow="Next steps"
+            title="What happens after you enquire."
+          />
+          <div className="stages-grid">
+            {afterEnquirySteps.map((s) => (
+              <div key={s.step} className="value-card">
+                <span className="index-label">Step {s.step}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="sub-block">
