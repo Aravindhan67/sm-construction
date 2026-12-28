@@ -46,7 +46,9 @@ export default function Header({ currentPath, scrolled }) {
         </button>
         <div id="primary-nav-links" className={`nav-links ${open ? 'open' : ''}`}>
           {navLinks.map(([label, to]) => {
-            const isActive = currentPath === to;
+            const isActive = to === '/gallery'
+              ? currentPath === '/gallery' || currentPath.startsWith('/gallery/')
+              : currentPath === to;
             return (
               <Link
                 key={to}

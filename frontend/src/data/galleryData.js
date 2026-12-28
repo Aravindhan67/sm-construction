@@ -1,0 +1,98 @@
+export const projectStyles = [
+  {
+    id: 'contemporary-elevation',
+    tag: 'Residential',
+    title: 'Contemporary elevation',
+    text: 'Clean lines, balanced balconies and warm masonry accents.',
+    img: '/images/sm-house.jpg',
+    alt: 'Modern two-storey home elevation with warm masonry accents',
+    overview:
+      'A practical two-storey South Indian facade pairing clean geometric projections with warm terracotta-toned cladding, shaded balconies and generous window openings for natural light and airflow.',
+    idealFor: 'Independent family homes (G+1 / G+2), 2 BHK to 4 BHK plots',
+    recommendedTiers: 'Premium · Premium Plus · Luxury',
+    typicalPlots: '25×45 ft, 30×40 ft, 30×50 ft and larger plots',
+    features: [
+      'Balanced vertical & horizontal fins',
+      'Practical sunshades & balcony depth',
+      'Warm, low-maintenance exterior palette',
+    ],
+    scope: [
+      'Front elevation drafting & visual alignment before masonry starts',
+      'Weather-resistant exterior plaster & low-maintenance cladding zones',
+      'Deep balcony slabs & sunshades protecting windows from sun and rain',
+      'Integrated porch canopy, stair headroom & compound gate proportion',
+    ],
+  },
+  {
+    id: 'vasthu-planning',
+    tag: 'Planning',
+    title: 'Vasthu floor planning',
+    text: 'Room placement, kitchen, pooja and entrance aligned before structural work begins.',
+    img: '/images/style-vasthu.jpg',
+    alt: 'Architect desk with residential floor plan sketches, brass compass and ruler',
+    overview:
+      'Every room is laid out carefully around directional Vasthu principles alongside everyday usability — ensuring natural morning light, cross-ventilation, smooth kitchen workflow and comfortable privacy for every family member.',
+    idealFor: 'New residential plots of all facing directions (East, North, West, South)',
+    recommendedTiers: 'Included in all 4 packages (Standard to Luxury)',
+    typicalPlots: 'All rectangular, square and corner residential plots',
+    features: [
+      'Directional entrance, kitchen & pooja',
+      'Unobstructed cross-ventilation paths',
+      'Zero-waste corridor layouts',
+    ],
+    scope: [
+      'Main entrance, pooja room & kitchen corner alignment',
+      'Master bedroom, children/guest room & staircase positioning',
+      'Window placement for cross-breeze & reduced daytime lighting use',
+      'Water sump, septic tank & borewell corner planning',
+    ],
+  },
+  {
+    id: 'commercial-buildings',
+    tag: 'Commercial',
+    title: 'Shops & commercial spaces',
+    text: 'Practical storefronts and durable multi-storey buildings built for business use.',
+    img: '/images/style-commercial.jpg',
+    alt: 'Modern two-storey South Indian commercial showroom facade',
+    overview:
+      'Durable commercial structures engineered for visibility, open flexible interiors, higher electrical loads and straightforward long-term maintenance — suited for retail shops, offices, clinics or rental floors.',
+    idealFor: 'Main-road plots, ground-floor shops with upper offices or residences',
+    recommendedTiers: 'Custom written quote based on span, height & finish',
+    typicalPlots: 'Road-facing commercial, corner or mixed-use plots',
+    features: [
+      'Wide clear storefront spans',
+      'Heavy-duty floor & washroom planning',
+      'Clean signage & lighting readiness',
+    ],
+    scope: [
+      'Wider column-free spans for flexible storefront or office layouts',
+      'Glass facade framing, shutter/door provisions & signage space',
+      '3-phase electrical load readiness & practical customer washrooms',
+      'Ramp/step access, parking setbacks & durable flooring choices',
+    ],
+  },
+  {
+    id: 'renovation-extensions',
+    tag: 'Renovation',
+    title: 'Renovation & extensions',
+    text: 'Additional floors, facade updates and thoughtful restorations of existing homes.',
+    img: '/images/style-renovation.jpg',
+    alt: 'Renovated South Indian family home veranda with clay tiles and timber pillars',
+    overview:
+      'Give an older family house renewed strength and modern comfort — whether adding an upper floor, reworking kitchens and bathrooms, fixing dampness or refreshing the exterior facade while keeping what works.',
+    idealFor: 'Existing homes needing extra rooms, modernization or repair',
+    recommendedTiers: 'Assessed after site inspection with a clear written scope',
+    typicalPlots: 'Existing ground-floor homes ready for G+1 or upgrades',
+    features: [
+      'G+1 vertical load assessment',
+      'Modernized elevation & glazing',
+      'Refreshed electrical, plumbing & paint',
+    ],
+    scope: [
+      'Column, beam & terrace structural assessment before upper-floor work',
+      'Waterproofing repairs for roofs, parapets & damp bathroom walls',
+      'Updated flooring, electrical rewiring, plumbing & modular kitchen prep',
+      'Refreshed veranda, tiles, windows, grills & exterior paint finish',
+    ],
+  },
+];

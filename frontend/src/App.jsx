@@ -12,9 +12,11 @@ import Packages from './sections/Packages.jsx';
 import CostCalculator from './sections/CostCalculator.jsx';
 import Process from './sections/Process.jsx';
 import Gallery from './sections/Gallery.jsx';
+import ProjectDetail from './sections/ProjectDetail.jsx';
 import Reviews from './sections/Reviews.jsx';
 import Enquiry from './sections/Enquiry.jsx';
 import Footer from './sections/Footer.jsx';
+import { projectStyles } from './data/galleryData.js';
 
 const pageTitles = {
   '/': `${client.name} — ${client.area}`,
@@ -33,11 +35,18 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const { path, navigate } = useRouter();
 
-  const currentPath = pageTitles[path] ? path : '/';
+  const galleryMatch = path.startsWith('/gallery/')
+    ? projectStyles.find((s) => path === `/gallery/${s.id}`)
+    : null;
+  const currentPath = galleryMatch ? path : (pageTitles[path] ? path : '/');
 
   useEffect(() => {
-    document.title = pageTitles[currentPath] || pageTitles['/'];
-  }, [currentPath]);
+    if (galleryMatch) {
+      document.title = `${galleryMatch.title} — ${client.name}`;
+    } else {
+      document.title = pageTitles[currentPath] || pageTitles['/'];
+    }
+  }, [currentPath, galleryMatch]);
 
   useEffect(() => {
     const onScroll = () => setScrolled((window.scrollY || 0) > 12);
@@ -52,6 +61,9 @@ export default function App() {
   };
 
   const renderPage = () => {
+    if (galleryMatch) {
+      return <ProjectDetail styleId={galleryMatch.id} />;
+    }
     switch (currentPath) {
       case '/about':
         return <About />;
