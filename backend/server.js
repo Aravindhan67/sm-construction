@@ -1,0 +1,54 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const mongoose = require('mongoose');
+const enquiriesRouter = require('./routes/enquiries');
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(
+  cors({
+    origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+      .split(',')
+      .map((origin) => origin.trim()),
+  }),
+);
+app.use(express.json({ limit: '64kb' }));
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    ok: true,
+    service: 'sm-construction-api',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'not-connected',
+    time: new Date().toISOString(),
+  });
+});
+
+app.use('/api/enquiries', enquiriesRouter);
+
+app.use((req, res) => res.status(404).json({ ok: false, message: 'Not found.' }));
+
+async function connectDatabase() {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    console.warn(
+      '⚠  MONGODB_URI is not set — API is running without a database. ' +
+        '/api/health works, but enquiry saving will return 503 until you add MONGODB_URI to backend/.env (see .env.example).',
+    );
+    return;
+  }
+  try {
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 });
+    console.log('✓ Connected to MongoDB');
+  } catch (err) {
+    console.warn(`⚠  Could not connect to MongoDB (${err.message}). API continues without database.`);
+  }
+}
+
+connectDatabase();
+
+app.listen(PORT, () => {
+  console.log(`✓ S.M Construction API listening on http://localhost:${PORT}`);
+  console.log(`  Health check: http://localhost:${PORT}/api/health`);
+});

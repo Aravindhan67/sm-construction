@@ -1,0 +1,59 @@
+import SectionHeading from '../components/SectionHeading.jsx';
+import { Link } from '../hooks/useRouter.js';
+import { homeExploreCards } from '../data/guideData.js';
+
+export default function HomeOverview() {
+  return (
+    <>
+      <section className="section section-alt">
+        <div className="container home-story-grid">
+          <div className="media-frame">
+            <img
+              src="/images/home-living.jpg"
+              alt="Sunlit modern South Indian family living room with teak wood furniture"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <SectionHeading
+              eyebrow="Design philosophy"
+              title="Planned for daylight, airflow and daily life."
+              lede="A well-built house stays cool in summer, brings morning light into shared rooms, and balances Vasthu principles with practical family storage and privacy."
+            />
+            <div className="inline-actions">
+              <Link className="btn btn-primary" to="/gallery">
+                View project styles
+              </Link>
+              <Link className="btn btn-outline" to="/contact">
+                Book a consultation
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Site directory"
+            title="Plan your build step by step."
+            lede="Each topic has its own page so you can compare rates, review material specs, or estimate built-up costs directly."
+          />
+          <div className="explore-grid">
+            {homeExploreCards.map((card, i) => (
+              <Link key={card.to} className="explore-card" to={card.to}>
+                <div className="explore-head">
+                  <span className="index-label">0{i + 1}</span>
+                  <span className="explore-tag">{card.tag}</span>
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+                <span className="explore-link">Open {card.tag.toLowerCase()}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,20 @@
+import { client } from '../data/siteData.js';
+import { Link } from '../hooks/useRouter.js';
+
+export default function Logo() {
+  return (
+    <Link className="logo" to="/" aria-label={`${client.name} — home`}>
+      <span className="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 40" width="44" height="28">
+          <path d="M4 26 L32 6 L60 26" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M14 26 L32 13 L50 26" fill="none" stroke="#B8864B" strokeWidth="3.5" strokeLinecap="round" />
+          <rect x="24" y="26" width="16" height="9" rx="1.5" fill="currentColor" />
+        </svg>
+      </span>
+      <span className="logo-text">
+        <strong>SM</strong>
+        <small>Engineering &amp; Construction</small>
+      </span>
+    </Link>
+  );
+}

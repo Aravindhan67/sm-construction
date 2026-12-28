@@ -1,0 +1,1 @@
+{"dependencies":{"cors":"^2.8.5","dotenv":"^16.4.5","express":"^4.21.0","mongoose":"^8.7.0"},"description":"Express + Mongoose API for S.M Engineering & Construction enquiries","main":"server.js","name":"sm-construction-backend","private":true,"scripts":{"dev":"node --watch server.js","start":"node server.js"},"version":"1.0.0"}

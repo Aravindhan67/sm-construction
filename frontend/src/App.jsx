@@ -1,0 +1,90 @@
+import { useEffect, useState } from 'react';
+import SiteChrome from './components/SiteChrome.jsx';
+import { useRouter } from './hooks/useRouter.js';
+import { client } from './data/siteData.js';
+import Header from './sections/Header.jsx';
+import Hero from './sections/Hero.jsx';
+import TrustBar from './sections/TrustBar.jsx';
+import HomeOverview from './sections/HomeOverview.jsx';
+import About from './sections/About.jsx';
+import Services from './sections/Services.jsx';
+import Packages from './sections/Packages.jsx';
+import CostCalculator from './sections/CostCalculator.jsx';
+import Process from './sections/Process.jsx';
+import Gallery from './sections/Gallery.jsx';
+import Enquiry from './sections/Enquiry.jsx';
+import Footer from './sections/Footer.jsx';
+
+const pageTitles = {
+  '/': `${client.name} — ${client.area}`,
+  '/about': `About — ${client.name}`,
+  '/services': `Services — ${client.name}`,
+  '/packages': `Packages — ${client.name}`,
+  '/calculator': `Cost Calculator — ${client.name}`,
+  '/process': `How We Work — ${client.name}`,
+  '/gallery': `Project Styles — ${client.name}`,
+  '/contact': `Contact & Enquiry — ${client.name}`,
+};
+
+export default function App() {
+  const [packageId, setPackageId] = useState('premium-plus');
+  const [scrolled, setScrolled] = useState(false);
+  const { path, navigate } = useRouter();
+
+  const currentPath = pageTitles[path] ? path : '/';
+
+  useEffect(() => {
+    document.title = pageTitles[currentPath] || pageTitles['/'];
+  }, [currentPath]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled((window.scrollY || 0) > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const choosePackage = (id) => {
+    setPackageId(id);
+    navigate('/calculator');
+  };
+
+  const renderPage = () => {
+    switch (currentPath) {
+      case '/about':
+        return <About />;
+      case '/services':
+        return <Services />;
+      case '/packages':
+        return <Packages onSelect={choosePackage} />;
+      case '/calculator':
+        return <CostCalculator packageId={packageId} setPackageId={setPackageId} />;
+      case '/process':
+        return <Process />;
+      case '/gallery':
+        return <Gallery />;
+      case '/contact':
+        return <Enquiry packageId={packageId} />;
+      case '/':
+      default:
+        return (
+          <>
+            <Hero />
+            <TrustBar />
+            <HomeOverview />
+          </>
+        );
+    }
+  };
+
+  return (
+    <>
+      <Header currentPath={currentPath} scrolled={scrolled} />
+      <main key={currentPath} className="page-view">
+        {renderPage()}
+      </main>
+      <Footer />
+      <SiteChrome />
+    </>
+  );
+}
