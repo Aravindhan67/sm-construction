@@ -78,6 +78,11 @@ export const projectStyles = [
     text: 'Additional floors, facade updates and thoughtful restorations of existing homes.',
     img: '/images/style-renovation.jpg',
     alt: 'Renovated South Indian family home veranda with clay tiles and timber pillars',
+    beforeImg: '/images/before-renovation.jpg',
+    beforeAlt: 'Aging weathered traditional South Indian family home veranda before renovation',
+    beforeLabel: 'Before renovation',
+    afterLabel: 'After renovation',
+    compareNote: 'Representative comparison showing weathered plaster and aging porch restored with fresh lime finish, clay roof tiles and warm lighting.',
     overview:
       'Give an older family house renewed strength and modern comfort — whether adding an upper floor, reworking kitchens and bathrooms, fixing dampness or refreshing the exterior facade while keeping what works.',
     idealFor: 'Existing homes needing extra rooms, modernization or repair',

@@ -1,4 +1,5 @@
 import SectionHeading from '../components/SectionHeading.jsx';
+import BeforeAfterSlider from '../components/BeforeAfterSlider.jsx';
 import { Link } from '../hooks/useRouter.js';
 import { projectStyles } from '../data/galleryData.js';
 import { designDecisions } from '../data/guideData.js';
@@ -48,6 +49,28 @@ export default function ProjectDetail({ styleId }) {
             </div>
           </div>
         </div>
+
+        {item.beforeImg && (
+          <div className="sub-block">
+            <SectionHeading
+              eyebrow="Before & after"
+              title={`See the transformation: ${item.title}.`}
+              lede="Drag the slider left or right to compare the starting stage with the finished result."
+            />
+            <BeforeAfterSlider
+              beforeImg={item.beforeImg}
+              beforeAlt={item.beforeAlt}
+              beforeLabel={item.beforeLabel}
+              afterImg={item.img}
+              afterAlt={item.alt}
+              afterLabel={item.afterLabel}
+              caption={item.compareNote}
+            />
+            <p className="ba-disclaimer">
+              Illustrative stage comparison showing typical transformation from starting structure to finished elevation.
+            </p>
+          </div>
+        )}
 
         <div className="sub-block">
           <SectionHeading
