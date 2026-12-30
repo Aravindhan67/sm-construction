@@ -34,13 +34,19 @@ export default function Footer() {
             <a href={`tel:${client.phoneHref}`}>{client.phones[0]}</a><br />
             <a href="tel:+919444504297">{client.phones[1]}</a><br />
             <a href={`mailto:${client.email}`}>{client.email}</a><br />
-            {client.address}
+            <a href={client.mapUrl} target="_blank" rel="noreferrer">{client.address}</a><br />
+            <a href={client.mapUrl} target="_blank" rel="noreferrer" className="footer-map-link">
+              View on Google Maps →
+            </a>
           </p>
         </div>
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {client.name}. All rights reserved.</span>
-        <span>{client.alsoKnownAs} · {client.area}</span>
+        <span>
+          {client.alsoKnownAs} · {client.area} ·{' '}
+          <Link to="/admin">Admin</Link>
+        </span>
       </div>
     </footer>
   );

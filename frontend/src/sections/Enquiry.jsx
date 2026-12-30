@@ -146,7 +146,11 @@ export default function Enquiry({ packageId }) {
               </div>
               <div>
                 <dt>Address</dt>
-                <dd>{client.address}</dd>
+                <dd>
+                  <a href={client.mapUrl} target="_blank" rel="noreferrer">
+                    {client.address}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt>Website</dt>
@@ -155,6 +159,33 @@ export default function Enquiry({ packageId }) {
             </dl>
           </div>
           <EnquiryForm packageId={packageId} />
+        </div>
+
+        <div className="sub-block">
+          <div className="map-head">
+            <SectionHeading
+              eyebrow="Find us"
+              title="Visit our office in Thirukazhukundram."
+              lede={client.address}
+            />
+            <a
+              className="btn btn-primary"
+              href={client.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+          <div className="map-frame">
+            <iframe
+              title={`${client.name} office location map`}
+              src={client.mapEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </div>
 
         <div className="sub-block">

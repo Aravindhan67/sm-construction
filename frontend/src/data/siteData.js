@@ -20,6 +20,9 @@ export const client = {
   // Please confirm the exact spelling with the client before launch.
   address: 'Bharathiyar Street, Kothimangalam, Thirukazhukundram Bypass – 603 109',
   area: 'Thirukazhukundram',
+  mapUrl: 'https://maps.app.goo.gl/PXJs6GivmrGF7NgF8?g_st=aw',
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=S.M+Engineering+%26+Construction,+Bharathiyar+Street,+Kothimangalam,+Thirukazhukundram+Bypass+603109&t=&z=16&ie=UTF8&iwloc=&output=embed',
 };
 
 export const packages = [

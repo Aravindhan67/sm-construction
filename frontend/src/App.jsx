@@ -15,6 +15,7 @@ import Gallery from './sections/Gallery.jsx';
 import ProjectDetail from './sections/ProjectDetail.jsx';
 import Reviews from './sections/Reviews.jsx';
 import Enquiry from './sections/Enquiry.jsx';
+import AdminPanel from './sections/AdminPanel.jsx';
 import Footer from './sections/Footer.jsx';
 import { projectStyles } from './data/galleryData.js';
 
@@ -28,6 +29,7 @@ const pageTitles = {
   '/gallery': `Project Styles — ${client.name}`,
   '/reviews': `Customer Reviews — ${client.name}`,
   '/contact': `Contact & Enquiry — ${client.name}`,
+  '/admin': `Admin Dashboard — ${client.name}`,
 };
 
 export default function App() {
@@ -81,6 +83,8 @@ export default function App() {
         return <Reviews />;
       case '/contact':
         return <Enquiry packageId={packageId} />;
+      case '/admin':
+        return <AdminPanel />;
       case '/':
       default:
         return (
@@ -94,14 +98,16 @@ export default function App() {
     }
   };
 
+  const isAdmin = currentPath === '/admin';
+
   return (
     <>
       <Header currentPath={currentPath} scrolled={scrolled} />
       <main key={currentPath} className="page-view">
         {renderPage()}
       </main>
-      <Footer />
-      <SiteChrome />
+      {!isAdmin && <Footer />}
+      {!isAdmin && <SiteChrome />}
     </>
   );
 }

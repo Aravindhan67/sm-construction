@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const enquiriesRouter = require('./routes/enquiries');
+const adminRouter = require('./routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -26,6 +27,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/enquiries', enquiriesRouter);
+app.use('/api/admin', adminRouter);
 
 app.use((req, res) => res.status(404).json({ ok: false, message: 'Not found.' }));
 

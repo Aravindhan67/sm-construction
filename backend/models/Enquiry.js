@@ -8,7 +8,12 @@ const enquirySchema = new mongoose.Schema(
     package: { type: String, trim: true, maxlength: 40, default: '' },
     plotSize: { type: String, trim: true, maxlength: 160, default: '' },
     message: { type: String, trim: true, maxlength: 2000, default: '' },
-    status: { type: String, enum: ['new', 'contacted', 'closed'], default: 'new' },
+    status: {
+      type: String,
+      enum: ['new', 'contacted', 'quoted', 'closed'],
+      default: 'new',
+    },
+    notes: { type: String, trim: true, maxlength: 1000, default: '' },
   },
   { timestamps: true },
 );
