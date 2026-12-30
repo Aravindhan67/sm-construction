@@ -32,8 +32,16 @@ export default function Packages({ onSelect }) {
             <article key={pkg.id} className={`package-card ${pkg.popular ? 'popular' : ''}`}>
               <div className="package-head">
                 <h3>{pkg.name}</h3>
-                {pkg.popular && <span className="tier-badge">Most selected</span>}
+                {(pkg.badge || pkg.popular) && (
+                  <span className="tier-badge">{pkg.badge || 'Most popular'}</span>
+                )}
               </div>
+              {pkg.originalPrice && (
+                <div className="package-price-meta">
+                  <span className="package-old-price">₹{indianNumber.format(pkg.originalPrice)} / sqft</span>
+                  {pkg.saveLabel && <span className="package-save-pill">{pkg.saveLabel}</span>}
+                </div>
+              )}
               <p className="package-price">
                 ₹{indianNumber.format(pkg.price)}
                 <small>/sq.ft</small>
@@ -42,6 +50,13 @@ export default function Packages({ onSelect }) {
               <ul>
                 {pkg.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
+              {Array.isArray(pkg.brands) && pkg.brands.length > 0 && (
+                <div className="package-brands" aria-label="Reference brands">
+                  {pkg.brands.map((b) => (
+                    <span key={b} className="brand-chip">{b}</span>
+                  ))}
+                </div>
+              )}
               <button
                 type="button"
                 className={`btn ${pkg.popular ? 'btn-primary' : 'btn-outline'}`}

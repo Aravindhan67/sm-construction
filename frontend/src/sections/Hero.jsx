@@ -10,7 +10,7 @@ const House3D = lazy(() => import('../components/House3D.jsx'));
 export default function Hero() {
   const { client, packages } = useSiteContent();
   const { t } = useLang();
-  const startPrice = packages.length ? Math.min(...packages.map((p) => Number(p.price) || 0)) : 1799;
+  const startPrice = packages.length ? Math.min(...packages.map((p) => Number(p.price) || 0)) : 1999;
   return (
     <section className="hero" id="top">
       <div className="container hero-inner">

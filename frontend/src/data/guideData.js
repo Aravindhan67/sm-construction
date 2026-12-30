@@ -20,7 +20,7 @@ export const homeExploreCards = [
     to: '/packages',
     tag: 'Pricing',
     title: 'Four clear ₹/sq.ft packages',
-    text: 'Compare Standard, Premium, Premium Plus and Luxury side by side before you commit.',
+    text: 'Compare Basic, Standard, Premium and Luxury side by side before you commit.',
   },
   {
     to: '/calculator',
@@ -92,16 +92,21 @@ export const serviceStages = [
 ];
 
 export const packageComparison = [
-  { label: 'Vasthu-based floor plan', standard: 'Included', premium: 'Included', plus: 'Included', luxury: 'Included' },
-  { label: 'Front elevation design', standard: 'Essential', premium: 'Enhanced', plus: 'Designer + cladding', luxury: 'Signature + landscape' },
-  { label: 'Steel (TMT bars)*', standard: 'ISI-certified', premium: 'Branded TMT', plus: 'Fe500D branded TMT', luxury: 'Top-tier TMT' },
-  { label: 'Cement & concrete mix*', standard: 'Standard ISI OPC/PPC', premium: 'Branded OPC/PPC', plus: 'Branded OPC/PPC + curing care', luxury: 'Premium grade + dedicated checks' },
-  { label: 'Masonry*', standard: 'Red clay / solid blocks', premium: 'Red clay / AAC blocks', plus: 'Quality clay / AAC blocks', luxury: 'Selected masonry + thermal care' },
-  { label: 'Flooring & dadoing*', standard: 'Standard ceramic / vitrified', premium: 'Upgraded vitrified', plus: 'Branded large-format vitrified', luxury: 'Premium stone, wood & vitrified' },
-  { label: 'Doors & windows*', standard: 'Standard frames & flush doors', premium: 'Teak main door + UPVC/Alum.', plus: 'Designer teak + UPVC windows', luxury: 'Premium wood, stone & glass' },
-  { label: 'Electrical & plumbing*', standard: 'ISI wires & standard fittings', premium: 'Branded wires & sanitaryware', plus: 'Modular switches & branded ware', luxury: 'Automation-ready & luxury ware' },
-  { label: 'Kitchen planning', standard: 'Standard slab', premium: 'Standard slab', plus: 'Modular ready', luxury: 'Custom premium layout' },
-  { label: 'Waterproofing & curing', standard: 'Standard', premium: 'Standard', plus: 'Enhanced waterproofing', luxury: 'Enhanced + stage checks' },
+  { label: 'Steel (TMT)', standard: 'Any ISI-certified', premium: 'ARS Steel', plus: 'Isteel', luxury: 'Tata Tiscon / JSW' },
+  { label: 'Cement', standard: 'Any ISI-certified', premium: 'Zuari / Chettinad', plus: 'Ramco / Dalmia', luxury: 'UltraTech / Ramco' },
+  { label: 'RCC Design Mix', standard: 'M20 RCC', premium: 'M20 RCC', plus: 'M20 RCC', luxury: 'M25 RCC' },
+  { label: 'Ceiling & Basement Height', standard: '9.5 ft · Upto 2 ft', premium: '9.5 ft · Upto 3 ft', plus: '10 ft · Upto 4 ft', luxury: '10 ft · Upto 4.5 ft' },
+  { label: 'Waterproofing', standard: 'Standard', premium: 'Dr. Fixit / Fosroc / Bostik', plus: 'Dr. Fixit / Fosroc', luxury: 'Dr. Fixit / Fosroc' },
+  { label: 'Floor Tiles', standard: "2'×2' · ₹45/sqft (Parking ₹35)", premium: "4'×2' · ₹50/sqft", plus: "5'×2'8\" · ₹90/sqft", luxury: "6'×4' · ₹150/sqft" },
+  { label: 'Staircase', standard: 'Standard', premium: 'Standard', plus: 'Granite ₹140/sqft', luxury: 'Granite ₹170/sqft' },
+  { label: 'Main Door', standard: 'Basic Ready-made Teak', premium: 'Malaysian Teak', plus: 'First Quality Teak', luxury: "First Quality Teak 3'5\"×8'" },
+  { label: 'Windows', standard: 'Aluminium 2-track', premium: 'UPVC 2-track sliding', plus: 'UPVC 3-track + mesh', luxury: "UPVC 3-track + mesh 6'×4'" },
+  { label: 'Bathroom Door', standard: 'PVC door', premium: 'Basic WPC door', plus: 'WPC door', luxury: 'Premium door' },
+  { label: 'Switches & Wires', standard: 'Any ISI switches & wires', premium: 'Anchor Roma · Orbit wires', plus: 'Legrand · Finolex FRLS', luxury: 'GM switches · Finolex FRLSH' },
+  { label: 'Sanitary Fittings', standard: 'Standard', premium: 'Standard', plus: 'Parryware upto ₹30,000', luxury: 'Jaquar CP upto ₹45,000' },
+  { label: 'Interior & Exterior Paint', standard: '2-coat ISI emulsion', premium: 'Asian Tractor / Asian Ace', plus: 'Asian Premium Emulsion', luxury: 'Royal Matt / Ultima Protek' },
+  { label: 'Overhead Tank & Railing', standard: '—', premium: '1000L Sintex · MS Railing', plus: '2000L Sintex · SS Railing', luxury: '3000L Sintex · SS glass railing' },
+  { label: 'Included Extras', standard: '—', premium: '—', plus: 'Soil testing included', luxury: 'Sunken flooring included' },
 ];
 
 export const separateAddOns = [

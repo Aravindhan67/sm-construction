@@ -26,7 +26,7 @@ export default function Reviews() {
     name: '',
     location: '',
     projectType: '2 BHK Residence',
-    packageUsed: 'Premium Plus',
+    packageUsed: 'Premium',
     rating: 5,
     quote: '',
   });

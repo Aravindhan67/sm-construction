@@ -21,7 +21,7 @@ import Footer from './sections/Footer.jsx';
 
 function AppShell() {
   const { client, gallery: projectStyles } = useSiteContent();
-  const [packageId, setPackageId] = useState('premium-plus');
+  const [packageId, setPackageId] = useState('premium');
   const [scrolled, setScrolled] = useState(false);
   const { path, navigate } = useRouter();
 
