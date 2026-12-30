@@ -1,9 +1,10 @@
 import SectionHeading from '../components/SectionHeading.jsx';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { Link } from '../hooks/useRouter.js';
-import { projectStyles } from '../data/galleryData.js';
 import { designDecisions } from '../data/guideData.js';
 
 export default function Gallery() {
+  const { gallery: projectStyles } = useSiteContent();
   return (
     <section className="section section-alt" id="gallery">
       <div className="container">

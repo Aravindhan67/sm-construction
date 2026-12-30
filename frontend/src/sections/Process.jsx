@@ -1,8 +1,9 @@
 import SectionHeading from '../components/SectionHeading.jsx';
-import { processSteps } from '../data/siteData.js';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { homeownerChecklist, paymentMilestones, qualityCheckpoints } from '../data/guideData.js';
 
 export default function Process() {
+  const { processSteps } = useSiteContent();
   return (
     <section className="section" id="process">
       <div className="container">

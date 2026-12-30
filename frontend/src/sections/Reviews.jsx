@@ -1,20 +1,9 @@
 import { useEffect, useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import DetailModal from '../components/DetailModal.jsx';
-import { verifiedReviews } from '../data/reviewsData.js';
-import { packages } from '../data/siteData.js';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 
-const STORAGE_KEY = 'sm_construction_reviews_v1';
-
-const loadLocalReviews = () => {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-};
+const API_BASE = import.meta.env.VITE_API_URL || '';
 
 function Stars({ count }) {
   const safe = Math.max(1, Math.min(5, Number(count) || 5));
@@ -27,10 +16,12 @@ function Stars({ count }) {
 }
 
 export default function Reviews() {
-  const [localReviews, setLocalReviews] = useState([]);
+  const { reviews: cmsReviews, packages } = useSiteContent();
+  const [dbReviews, setDbReviews] = useState([]);
   const [selected, setSelected] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [notice, setNotice] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [notice, setNotice] = useState({ type: '', text: '' });
   const [form, setForm] = useState({
     name: '',
     location: '',
@@ -41,49 +32,72 @@ export default function Reviews() {
   });
 
   useEffect(() => {
-    setLocalReviews(loadLocalReviews());
+    let active = true;
+    fetch(`${API_BASE}/api/reviews`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.reviews)) {
+          setDbReviews(data.reviews);
+        }
+      })
+      .catch(() => {
+        // Silently rely on CMS reviews when backend is offline
+      });
+    return () => { active = false; };
   }, []);
 
-  const allReviews = [...localReviews, ...verifiedReviews];
+  const allReviews = [...dbReviews, ...(cmsReviews || [])];
   const avgRating = allReviews.length
     ? (allReviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / allReviews.length).toFixed(1)
     : null;
 
   const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (form.name.trim().length < 2) {
-      setNotice('Please enter your name.');
+      setNotice({ type: 'error', text: 'Please enter your name.' });
       return;
     }
     if (form.quote.trim().length < 10) {
-      setNotice('Please write a short review (at least 10 characters).');
+      setNotice({ type: 'error', text: 'Please write a short review (at least 10 characters).' });
       return;
     }
 
-    const entry = {
-      id: `local-${Date.now()}`,
-      name: form.name.trim(),
-      location: form.location.trim() || 'Thirukazhukundram',
-      projectType: form.projectType,
-      packageUsed: form.packageUsed,
-      rating: Number(form.rating) || 5,
-      date: new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
-      quote: form.quote.trim(),
-      localDraft: true,
-    };
-
-    const next = [entry, ...localReviews];
-    setLocalReviews(next);
+    setSubmitting(true);
+    setNotice({ type: '', text: '' });
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage quota issues
+      const res = await fetch(`${API_BASE}/api/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          name: form.name.trim(),
+          location: form.location.trim() || 'Thirukazhukundram',
+          quote: form.quote.trim(),
+          rating: Number(form.rating) || 5,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || 'Could not submit review right now.');
+      setForm({
+        name: '',
+        location: '',
+        projectType: '2 BHK Residence',
+        packageUsed: packages[0]?.name || 'Premium Plus',
+        rating: 5,
+        quote: '',
+      });
+      setShowForm(false);
+      setNotice({
+        type: 'success',
+        text: data.message || 'Thank you! Your review has been submitted for approval.',
+      });
+    } catch (err) {
+      setNotice({ type: 'error', text: err.message });
+    } finally {
+      setSubmitting(false);
     }
-    setForm({ name: '', location: '', projectType: '2 BHK Residence', packageUsed: 'Premium Plus', rating: 5, quote: '' });
-    setShowForm(false);
-    setNotice('Thank you! Your review has been added below (click the card to read full details).');
   };
 
   return (
@@ -93,23 +107,27 @@ export default function Reviews() {
           <SectionHeading
             eyebrow="Customer reviews"
             title="Feedback from homeowners."
-            lede="Real experiences from clients who worked with S.M Engineering & Construction. Click any review card to view project details."
+            lede="Genuine experiences from clients who worked with S.M Engineering & Construction. Click any review card to view project details."
           />
           <button
             type="button"
             className="btn btn-primary"
             onClick={() => {
               setShowForm((v) => !v);
-              setNotice('');
+              setNotice({ type: '', text: '' });
             }}
           >
             {showForm ? 'Close review form' : 'Write a review'}
           </button>
         </div>
 
-        {notice && (
-          <p className="form-status success" role="status" style={{ marginTop: '1rem' }}>
-            {notice}
+        {notice.text && (
+          <p
+            className={`form-status ${notice.type || 'success'}`}
+            role={notice.type === 'error' ? 'alert' : 'status'}
+            style={{ marginTop: '1rem' }}
+          >
+            {notice.text}
           </p>
         )}
 
@@ -166,9 +184,16 @@ export default function Reviews() {
               />
             </label>
             <div className="form-actions">
-              <button type="submit" className="btn btn-primary">Post review</button>
-              <button type="button" className="btn btn-outline" onClick={() => setShowForm(false)}>Cancel</button>
+              <button type="submit" className="btn btn-primary" disabled={submitting}>
+                {submitting ? 'Submitting…' : 'Submit review'}
+              </button>
+              <button type="button" className="btn btn-outline" onClick={() => setShowForm(false)}>
+                Cancel
+              </button>
             </div>
+            <p style={{ fontSize: '0.82rem', margin: 0 }}>
+              Submitted reviews appear publicly after quick moderation in our admin dashboard.
+            </p>
           </form>
         )}
 

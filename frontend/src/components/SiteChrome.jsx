@@ -1,4 +1,4 @@
-import { client } from '../data/siteData.js';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { Link } from '../hooks/useRouter.js';
 import { whatsappLink } from '../utils/format.js';
 
@@ -7,11 +7,12 @@ import { whatsappLink } from '../utils/format.js';
  * Uses crisp hairline SVG icons instead of emojis.
  */
 export default function SiteChrome() {
+  const { client } = useSiteContent();
   return (
     <>
       <a
         className="whatsapp-float"
-        href={whatsappLink('Vanakkam! I want to enquire about building a house.')}
+        href={whatsappLink('Vanakkam! I want to enquire about building a house.', client.whatsapp)}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
@@ -30,7 +31,7 @@ export default function SiteChrome() {
           <span>Call</span>
         </a>
         <a
-          href={whatsappLink('Vanakkam! I want to enquire about building a house.')}
+          href={whatsappLink('Vanakkam! I want to enquire about building a house.', client.whatsapp)}
           target="_blank"
           rel="noreferrer"
           className="mobile-bar-item mobile-bar-wa"

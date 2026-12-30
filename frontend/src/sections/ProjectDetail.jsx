@@ -1,9 +1,10 @@
 import SectionHeading from '../components/SectionHeading.jsx';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { Link } from '../hooks/useRouter.js';
-import { projectStyles } from '../data/galleryData.js';
 import { designDecisions } from '../data/guideData.js';
 
 export default function ProjectDetail({ styleId }) {
+  const { gallery: projectStyles } = useSiteContent();
   const item = projectStyles.find((s) => s.id === styleId) || projectStyles[0];
   const others = projectStyles.filter((s) => s.id !== item.id);
 

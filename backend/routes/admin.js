@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const express = require('express');
 const mongoose = require('mongoose');
 const Enquiry = require('../models/Enquiry');
+const localStore = require('../utils/localStore');
 
 const router = express.Router();
 
@@ -71,8 +72,29 @@ const clean = (value, max) =>
 
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// In-memory brute-force protection for /api/admin/login (8 attempts / 15 min / IP)
+const loginAttempts = new Map();
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_LOGIN_ATTEMPTS = 8;
+
+const checkLoginLimit = (ip) => {
+  const now = Date.now();
+  const list = (loginAttempts.get(ip) || []).filter((ts) => now - ts < LOGIN_WINDOW_MS);
+  loginAttempts.set(ip, list);
+  return { allowed: list.length < MAX_LOGIN_ATTEMPTS, list };
+};
+
 // POST /api/admin/login
 router.post('/login', (req, res) => {
+  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+  const rate = checkLoginLimit(ip);
+  if (!rate.allowed) {
+    return res.status(429).json({
+      ok: false,
+      message: 'Too many failed sign-in attempts. Please wait 15 minutes and try again.',
+    });
+  }
+
   const { username, password, secret } = getAdminConfig();
   if (!username || !password) {
     return res.status(503).json({
@@ -85,9 +107,12 @@ router.post('/login', (req, res) => {
   const inputPass = typeof req.body?.password === 'string' ? req.body.password : '';
 
   if (!safeEqual(inputUser, username) || !safeEqual(inputPass, password)) {
+    rate.list.push(Date.now());
+    loginAttempts.set(ip, rate.list);
     return res.status(401).json({ ok: false, message: 'Invalid username or password.' });
   }
 
+  loginAttempts.delete(ip);
   const token = signToken(username, secret);
   return res.json({
     ok: true,
@@ -104,16 +129,15 @@ router.get('/me', requireAdmin, (req, res) => {
 
 // GET /api/admin/enquiries?status=new&q=kumar
 router.get('/enquiries', requireAdmin, async (req, res) => {
+  const statusFilter = clean(req.query?.status, 20);
+  const search = clean(req.query?.q, 80);
+
   if (mongoose.connection.readyState !== 1) {
-    return res.status(503).json({
-      ok: false,
-      message: 'Database is not connected right now. Check MONGODB_URI on the backend.',
-    });
+    const data = localStore.listEnquiries({ status: statusFilter, search });
+    return res.json({ ok: true, source: 'local-file', ...data });
   }
 
   try {
-    const statusFilter = clean(req.query?.status, 20);
-    const search = clean(req.query?.q, 80);
 
     const filter = {};
     if (ALLOWED_STATUSES.includes(statusFilter)) {
@@ -151,14 +175,7 @@ router.get('/enquiries', requireAdmin, async (req, res) => {
 
 // PATCH /api/admin/enquiries/:id
 router.patch('/enquiries/:id', requireAdmin, async (req, res) => {
-  if (mongoose.connection.readyState !== 1) {
-    return res.status(503).json({ ok: false, message: 'Database is not connected.' });
-  }
   const { id } = req.params;
-  if (!mongoose.isValidObjectId(id)) {
-    return res.status(400).json({ ok: false, message: 'Invalid enquiry ID.' });
-  }
-
   const update = {};
   if (req.body?.status !== undefined) {
     const nextStatus = clean(req.body.status, 20);
@@ -170,9 +187,18 @@ router.patch('/enquiries/:id', requireAdmin, async (req, res) => {
   if (req.body?.notes !== undefined) {
     update.notes = clean(req.body.notes, 1000);
   }
-
   if (Object.keys(update).length === 0) {
     return res.status(400).json({ ok: false, message: 'Nothing to update.' });
+  }
+
+  if (mongoose.connection.readyState !== 1) {
+    const updated = localStore.updateEnquiry(id, update);
+    if (!updated) return res.status(404).json({ ok: false, message: 'Enquiry not found.' });
+    return res.json({ ok: true, source: 'local-file', enquiry: updated });
+  }
+
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({ ok: false, message: 'Invalid enquiry ID.' });
   }
 
   try {
@@ -189,10 +215,12 @@ router.patch('/enquiries/:id', requireAdmin, async (req, res) => {
 
 // DELETE /api/admin/enquiries/:id
 router.delete('/enquiries/:id', requireAdmin, async (req, res) => {
-  if (mongoose.connection.readyState !== 1) {
-    return res.status(503).json({ ok: false, message: 'Database is not connected.' });
-  }
   const { id } = req.params;
+  if (mongoose.connection.readyState !== 1) {
+    const deleted = localStore.deleteEnquiry(id);
+    if (!deleted) return res.status(404).json({ ok: false, message: 'Enquiry not found.' });
+    return res.json({ ok: true, source: 'local-file', deletedId: id });
+  }
   if (!mongoose.isValidObjectId(id)) {
     return res.status(400).json({ ok: false, message: 'Invalid enquiry ID.' });
   }
@@ -210,3 +238,4 @@ router.delete('/enquiries/:id', requireAdmin, async (req, res) => {
 });
 
 module.exports = router;
+module.exports.requireAdmin = requireAdmin;

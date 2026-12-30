@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
-import { packages } from '../data/siteData.js';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import {
   areaMeasurementNotes,
   bookingNotes,
@@ -16,6 +16,7 @@ const hasDifferences = (row) => {
 };
 
 export default function Packages({ onSelect }) {
+  const { packages } = useSiteContent();
   const [highlightDiff, setHighlightDiff] = useState(false);
 
   return (

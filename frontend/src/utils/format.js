@@ -1,4 +1,4 @@
-import { client } from '../data/siteData.js';
+import { client as defaultClient } from '../data/siteData.js';
 
 export const inr = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -8,5 +8,5 @@ export const inr = new Intl.NumberFormat('en-IN', {
 
 export const indianNumber = new Intl.NumberFormat('en-IN');
 
-export const whatsappLink = (text) =>
-  `https://wa.me/${client.whatsapp}?text=${encodeURIComponent(text)}`;
+export const whatsappLink = (text, number = defaultClient.whatsapp) =>
+  `https://wa.me/${String(number || defaultClient.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;

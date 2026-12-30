@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Enquiry = require('../models/Enquiry');
+const localStore = require('../utils/localStore');
 
 const router = express.Router();
 
@@ -22,23 +23,31 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ ok: false, message: 'Please enter a valid phone number.' });
   }
 
-  // Server stays up without MongoDB; be honest instead of crashing.
-  if (mongoose.connection.readyState !== 1) {
-    return res.status(503).json({
-      ok: false,
-      message: 'Online enquiry saving is not configured yet.',
-    });
-  }
+  const useMongo = mongoose.connection.readyState === 1;
 
   try {
-    const enquiry = await Enquiry.create({
-      name,
-      phone,
-      service,
-      package: pkg,
-      plotSize,
-      message,
-    });
+    const enquiry = useMongo
+      ? await Enquiry.create({ name, phone, service, package: pkg, plotSize, message })
+      : localStore.createEnquiry({ name, phone, service, package: pkg, plotSize, message });
+
+    // Optional instant notification webhook (Slack, Discord, Zapier, Make, n8n…)
+    if (process.env.NOTIFY_WEBHOOK_URL && typeof fetch === 'function') {
+      fetch(process.env.NOTIFY_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: 'new_enquiry',
+          name,
+          phone,
+          service,
+          package: pkg,
+          plotSize,
+          message,
+          createdAt: enquiry.createdAt,
+        }),
+      }).catch((e) => console.warn('Webhook notify failed:', e.message));
+    }
+
     return res.status(201).json({
       ok: true,
       message: 'Enquiry received. We will call you back soon.',

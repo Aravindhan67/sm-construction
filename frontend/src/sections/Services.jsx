@@ -1,9 +1,10 @@
 import SectionHeading from '../components/SectionHeading.jsx';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { Link } from '../hooks/useRouter.js';
-import { services } from '../data/siteData.js';
 import { residentialVsCommercial, serviceDeliverables, serviceStages } from '../data/guideData.js';
 
 export default function Services() {
+  const { services } = useSiteContent();
   return (
     <section className="section section-alt" id="services">
       <div className="container">

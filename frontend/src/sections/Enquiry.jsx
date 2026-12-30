@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
-import { client, packages, services } from '../data/siteData.js';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { afterEnquirySteps, faqs } from '../data/guideData.js';
 import { indianNumber, whatsappLink } from '../utils/format.js';
 
 function EnquiryForm({ packageId }) {
+  const { client, packages, services } = useSiteContent();
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -112,7 +113,7 @@ function EnquiryForm({ packageId }) {
         <button type="submit" className="btn btn-primary" disabled={status.state === 'sending'}>
           {status.state === 'sending' ? 'Sending…' : 'Send enquiry'}
         </button>
-        <a className="btn btn-outline" href={whatsappLink(fallbackText())} target="_blank" rel="noreferrer">
+        <a className="btn btn-outline" href={whatsappLink(fallbackText(), client.whatsapp)} target="_blank" rel="noreferrer">
           Send via WhatsApp
         </a>
       </div>
@@ -121,6 +122,7 @@ function EnquiryForm({ packageId }) {
 }
 
 export default function Enquiry({ packageId }) {
+  const { client } = useSiteContent();
   return (
     <section className="section" id="contact">
       <div className="container">
@@ -165,7 +167,7 @@ export default function Enquiry({ packageId }) {
           <div className="map-head">
             <SectionHeading
               eyebrow="Find us"
-              title="Visit our office in Thirukazhukundram."
+              title={`Visit our office in ${client.area}.`}
               lede={client.address}
             />
             <a

@@ -1,9 +1,10 @@
 import Logo from '../components/Logo.jsx';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { Link } from '../hooks/useRouter.js';
-import { client, packages, services } from '../data/siteData.js';
 import { indianNumber } from '../utils/format.js';
 
 export default function Footer() {
+  const { client, packages, services } = useSiteContent();
   return (
     <footer className="footer">
       <div className="container footer-grid">

@@ -1,9 +1,10 @@
 import SectionHeading from '../components/SectionHeading.jsx';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { Link } from '../hooks/useRouter.js';
-import { client } from '../data/siteData.js';
 import { climateTips, coreValues } from '../data/guideData.js';
 
 export default function About() {
+  const { client } = useSiteContent();
   return (
     <section className="section" id="about">
       <div className="container">

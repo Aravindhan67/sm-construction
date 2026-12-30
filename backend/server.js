@@ -4,9 +4,19 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const enquiriesRouter = require('./routes/enquiries');
 const adminRouter = require('./routes/admin');
+const { publicRouter: contentPublicRouter, adminContentRouter } = require('./routes/content');
+const { publicReviewsRouter, adminReviewsRouter } = require('./routes/reviews');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+app.set('trust proxy', 1);
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
 
 app.use(
   cors({
@@ -21,13 +31,17 @@ app.get('/api/health', (req, res) => {
   res.json({
     ok: true,
     service: 'sm-construction-api',
-    database: mongoose.connection.readyState === 1 ? 'connected' : 'not-connected',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'local-file-fallback',
     time: new Date().toISOString(),
   });
 });
 
 app.use('/api/enquiries', enquiriesRouter);
+app.use('/api/content', contentPublicRouter);
+app.use('/api/reviews', publicReviewsRouter);
 app.use('/api/admin', adminRouter);
+app.use('/api/admin/content', adminContentRouter);
+app.use('/api/admin/reviews', adminReviewsRouter);
 
 app.use((req, res) => res.status(404).json({ ok: false, message: 'Not found.' }));
 

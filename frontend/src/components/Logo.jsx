@@ -1,7 +1,8 @@
-import { client } from '../data/siteData.js';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { Link } from '../hooks/useRouter.js';
 
 export default function Logo() {
+  const { client } = useSiteContent();
   return (
     <Link className="logo" to="/" aria-label={`${client.name} — home`}>
       <span className="logo-mark" aria-hidden="true">

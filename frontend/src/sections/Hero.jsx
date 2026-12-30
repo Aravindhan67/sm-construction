@@ -1,30 +1,33 @@
 import { lazy, Suspense } from 'react';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
+import { useLang } from '../context/LangContext.jsx';
 import { Link } from '../hooks/useRouter.js';
-import { client, packages } from '../data/siteData.js';
 import { indianNumber } from '../utils/format.js';
 
 // Lazy-loaded so Three.js doesn't block first paint of the page.
 const House3D = lazy(() => import('../components/House3D.jsx'));
 
 export default function Hero() {
+  const { client, packages } = useSiteContent();
+  const { t } = useLang();
+  const startPrice = packages.length ? Math.min(...packages.map((p) => Number(p.price) || 0)) : 1799;
   return (
     <section className="hero" id="top">
       <div className="container hero-inner">
         <div className="hero-copy">
-          <p className="eyebrow">Thirukazhukundram · Residential &amp; Commercial</p>
-          <h1>Residential &amp; commercial construction in Thirukazhukundram.</h1>
+          <p className="eyebrow">{client.area} · {t.heroEyebrowSuffix}</p>
+          <h1>{t.heroTitle(client.area)}</h1>
           <p className="tamil-tagline" lang="ta">{client.taglineTamil}</p>
           <p className="hero-lede">
-            {client.name} handles architectural design, Vasthu planning and turnkey
-            construction under one point of responsibility. Clear rates start at{' '}
-            <strong>₹1,799/sq.ft</strong>.
+            {t.heroBody(client.name)}{' '}
+            <strong>₹{indianNumber.format(startPrice)}/sq.ft</strong>.
           </p>
           <div className="hero-ctas">
             <a className="btn btn-primary" href={`tel:${client.phoneHref}`}>
-              Call {client.phones[0]}
+              {t.callPrefix} {client.phones[0]}
             </a>
             <Link className="btn btn-outline" to="/calculator">
-              Estimate home cost
+              {t.estimateCta}
             </Link>
           </div>
           <p className="hero-meta">
@@ -38,7 +41,7 @@ export default function Hero() {
               <House3D />
             </Suspense>
           </div>
-          <span className="hero-3d-hint">Drag to rotate 360° · Scroll to zoom</span>
+          <span className="hero-3d-hint">{t.dragHint}</span>
         </div>
       </div>
 

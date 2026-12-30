@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { SiteContentProvider, useSiteContent } from './context/SiteContentContext.jsx';
+import { LangProvider } from './context/LangContext.jsx';
 import SiteChrome from './components/SiteChrome.jsx';
 import { useRouter } from './hooks/useRouter.js';
-import { client } from './data/siteData.js';
 import Header from './sections/Header.jsx';
 import Hero from './sections/Hero.jsx';
 import TrustBar from './sections/TrustBar.jsx';
@@ -17,25 +18,25 @@ import Reviews from './sections/Reviews.jsx';
 import Enquiry from './sections/Enquiry.jsx';
 import AdminPanel from './sections/AdminPanel.jsx';
 import Footer from './sections/Footer.jsx';
-import { projectStyles } from './data/galleryData.js';
 
-const pageTitles = {
-  '/': `${client.name} — ${client.area}`,
-  '/about': `About — ${client.name}`,
-  '/services': `Services — ${client.name}`,
-  '/packages': `Packages — ${client.name}`,
-  '/calculator': `Cost Calculator — ${client.name}`,
-  '/process': `How We Work — ${client.name}`,
-  '/gallery': `Project Styles — ${client.name}`,
-  '/reviews': `Customer Reviews — ${client.name}`,
-  '/contact': `Contact & Enquiry — ${client.name}`,
-  '/admin': `Admin Dashboard — ${client.name}`,
-};
-
-export default function App() {
+function AppShell() {
+  const { client, gallery: projectStyles } = useSiteContent();
   const [packageId, setPackageId] = useState('premium-plus');
   const [scrolled, setScrolled] = useState(false);
   const { path, navigate } = useRouter();
+
+  const pageTitles = {
+    '/': `${client.name} — ${client.area}`,
+    '/about': `About — ${client.name}`,
+    '/services': `Services — ${client.name}`,
+    '/packages': `Packages — ${client.name}`,
+    '/calculator': `Cost Calculator — ${client.name}`,
+    '/process': `How We Work — ${client.name}`,
+    '/gallery': `Project Styles — ${client.name}`,
+    '/reviews': `Customer Reviews — ${client.name}`,
+    '/contact': `Contact & Enquiry — ${client.name}`,
+    '/admin': `Admin Dashboard — ${client.name}`,
+  };
 
   const galleryMatch = path.startsWith('/gallery/')
     ? projectStyles.find((s) => path === `/gallery/${s.id}`)
@@ -43,12 +44,10 @@ export default function App() {
   const currentPath = galleryMatch ? path : (pageTitles[path] ? path : '/');
 
   useEffect(() => {
-    if (galleryMatch) {
-      document.title = `${galleryMatch.title} — ${client.name}`;
-    } else {
-      document.title = pageTitles[currentPath] || pageTitles['/'];
-    }
-  }, [currentPath, galleryMatch]);
+    document.title = galleryMatch
+      ? `${galleryMatch.title} — ${client.name}`
+      : (pageTitles[currentPath] || pageTitles['/']);
+  }, [currentPath, galleryMatch, client.name]);
 
   useEffect(() => {
     const onScroll = () => setScrolled((window.scrollY || 0) > 12);
@@ -63,9 +62,7 @@ export default function App() {
   };
 
   const renderPage = () => {
-    if (galleryMatch) {
-      return <ProjectDetail styleId={galleryMatch.id} />;
-    }
+    if (galleryMatch) return <ProjectDetail styleId={galleryMatch.id} />;
     switch (currentPath) {
       case '/about':
         return <About />;
@@ -109,5 +106,15 @@ export default function App() {
       {!isAdmin && <Footer />}
       {!isAdmin && <SiteChrome />}
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <LangProvider>
+      <SiteContentProvider>
+        <AppShell />
+      </SiteContentProvider>
+    </LangProvider>
   );
 }

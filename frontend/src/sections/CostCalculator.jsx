@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { AnimatedNumber } from '../components/AnimatedNumber.jsx';
-import { packages } from '../data/siteData.js';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
+import { useLang } from '../context/LangContext.jsx';
 import {
   addOnSizingNotes,
   areaPresets,
@@ -12,6 +13,8 @@ import {
 import { indianNumber, inr, whatsappLink } from '../utils/format.js';
 
 export default function CostCalculator({ packageId, setPackageId }) {
+  const { client, packages } = useSiteContent();
+  const { t } = useLang();
   const [groundArea, setGroundArea] = useState(1200);
   const [upperArea, setUpperArea] = useState(0);
   const pkg = packages.find((p) => p.id === packageId) || packages[0];
@@ -131,12 +134,24 @@ export default function CostCalculator({ packageId, setPackageId }) {
                 `Vanakkam! I estimated ${indianNumber.format(groundArea)} sq.ft ground floor` +
                 `${upperArea > 0 ? ` + ${indianNumber.format(upperArea)} sq.ft upper floor` : ''}` +
                 ` with the ${pkg.name} package (≈ ${inr.format(estimate)}) on your website. Please share the exact quote details.`,
+                client.whatsapp,
               )}
               target="_blank"
               rel="noreferrer"
             >
-              Request written quote on WhatsApp
+              {t.whatsappQuote}
             </a>
+            <button
+              type="button"
+              className="btn btn-outline print-hide"
+              style={{ marginTop: '0.6rem' }}
+              onClick={() => window.print()}
+            >
+              {t.printEstimate}
+            </button>
+            <p className="print-only-meta">
+              {client.name} · {client.phones[0]} · {client.address}
+            </p>
             <small>Excludes land, approvals, EB connection, sump, septic tank and compound wall unless agreed in writing.</small>
           </div>
         </div>

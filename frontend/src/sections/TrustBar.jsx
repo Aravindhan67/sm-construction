@@ -1,6 +1,7 @@
-import { trustPoints } from '../data/siteData.js';
+import { useSiteContent } from '../context/SiteContentContext.jsx';
 
 export default function TrustBar() {
+  const { trustPoints } = useSiteContent();
   return (
     <section className="section trust" id="trust">
       <div className="container trust-grid">
