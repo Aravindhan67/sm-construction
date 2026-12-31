@@ -136,8 +136,8 @@ export default function Hero() {
           const yShift = (1 - w) * 16;
           capEl.style.opacity = w.toFixed(3);
           capEl.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0)`;
-          capEl.style.pointerEvents = w > 0.45 ? 'auto' : 'none';
-          capEl.setAttribute('aria-hidden', w > 0.25 ? 'false' : 'true');
+          capEl.style.pointerEvents = 'none';
+          capEl.setAttribute('aria-hidden', i !== 3 && w > 0.25 ? 'false' : 'true');
         }
       }
 
@@ -296,35 +296,21 @@ export default function Hero() {
                   <div
                     key={stage.id}
                     ref={(el) => { captionRefs.current[i] = el; }}
-                    className={`hero-stage-caption ${i === 3 ? 'is-handover' : ''}`}
+                    className="hero-stage-caption"
                     style={{
-                      opacity: reducedMotion ? (i === 3 ? 1 : 0) : (i === 0 ? 1 : 0),
-                      pointerEvents: reducedMotion ? (i === 3 ? 'auto' : 'none') : (i === 0 ? 'auto' : 'none'),
+                      opacity: reducedMotion ? 0 : (i === 0 ? 1 : 0),
+                      pointerEvents: 'none',
                     }}
                   >
-                    <p className="hero-caption-line">{stage.caption}</p>
+                    {i !== 3 && (
+                      <p className="hero-caption-line">{stage.caption}</p>
+                    )}
 
                     {i === 0 && (
                       <div className="hero-stage-meta-row">
                         <span className="hero-price-badge">
                           {t.startingFrom} <strong>₹{indianNumber.format(startPrice)}/sq.ft</strong>
                         </span>
-                      </div>
-                    )}
-
-                    {i === 3 && (
-                      <div className="hero-handover-actions">
-                        <div className="hero-story-ctas">
-                          <a className="btn btn-primary" href={`tel:${client.phoneHref}`}>
-                            {t.callPrefix} {client.phones[0]}
-                          </a>
-                          <Link className="btn btn-outline" to="/calculator">
-                            {t.estimateCta}
-                          </Link>
-                        </div>
-                        <p className="hero-story-proprietor">
-                          Prop. {client.proprietor}, {client.qualification} · {client.alsoKnownAs}
-                        </p>
                       </div>
                     )}
                   </div>
