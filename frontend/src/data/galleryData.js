@@ -9,7 +9,7 @@ export const projectStyles = [
     overview:
       'A practical two-storey South Indian facade pairing clean geometric projections with warm terracotta-toned cladding, shaded balconies and generous window openings for natural light and airflow.',
     idealFor: 'Independent family homes (G+1 / G+2), 2 BHK to 4 BHK plots',
-    recommendedTiers: 'Premium · Premium Plus · Luxury',
+    recommendedTiers: 'Basic · Standard · Premium · Luxury',
     typicalPlots: '25×45 ft, 30×40 ft, 30×50 ft and larger plots',
     features: [
       'Balanced vertical & horizontal fins',
@@ -33,7 +33,7 @@ export const projectStyles = [
     overview:
       'Every room is laid out carefully around directional Vasthu principles alongside everyday usability — ensuring natural morning light, cross-ventilation, smooth kitchen workflow and comfortable privacy for every family member.',
     idealFor: 'New residential plots of all facing directions (East, North, West, South)',
-    recommendedTiers: 'Included in all 4 packages (Standard to Luxury)',
+    recommendedTiers: 'Included in all 4 packages (Basic to Luxury)',
     typicalPlots: 'All rectangular, square and corner residential plots',
     features: [
       'Directional entrance, kitchen & pooja',

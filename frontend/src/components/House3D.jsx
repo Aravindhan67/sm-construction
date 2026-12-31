@@ -42,14 +42,14 @@ const sampleKeyframes = (keys, p) => {
   return keys[keys.length - 1];
 };
 
-// Camera kept slightly pulled back & aimed slightly higher so the giant stage
-// word stays completely readable above the plot/roofline across all 4 stages.
+// Camera pulled back & aimed slightly higher so the giant stage words
+// (FOUNDATION, STRUCTURE, ELEVATION, YOUR HOME) stay fully legible above the roof.
 const CAMERA_KEYS = [
-  { p: 0.0, theta: 0.62, phi: 1.12, dist: 24.8, targetY: 2.85 },
-  { p: 0.28, theta: -0.32, phi: 1.18, dist: 24.8, targetY: 3.2 },
-  { p: 0.56, theta: 0.62, phi: 1.24, dist: 23.8, targetY: 3.4 },
-  { p: 0.82, theta: 0.42, phi: 1.27, dist: 23.2, targetY: 3.45 },
-  { p: 1.0, theta: 0.3, phi: 1.28, dist: 22.8, targetY: 3.4 },
+  { p: 0.0, theta: 0.62, phi: 1.12, dist: 25.8, targetY: 3.15 },
+  { p: 0.28, theta: -0.32, phi: 1.18, dist: 25.8, targetY: 3.5 },
+  { p: 0.56, theta: 0.6, phi: 1.24, dist: 24.8, targetY: 3.85 },
+  { p: 0.82, theta: 0.4, phi: 1.26, dist: 24.4, targetY: 3.9 },
+  { p: 1.0, theta: 0.28, phi: 1.27, dist: 24.0, targetY: 3.85 },
 ];
 
 function makeCanvasTexture(width, height, drawFn, repeatX = 1, repeatY = 1, isColor = true) {
@@ -68,69 +68,92 @@ function makeCanvasTexture(width, height, drawFn, repeatX = 1, repeatY = 1, isCo
 }
 
 function createTextures() {
-  // Warm sun-baked Tamil lime plaster (ivory cream)
-  const plaster = makeCanvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#f4ebd9';
+  // Hand-trowelled architectural lime stucco with subtle horizontal reveal grooves
+  const plaster = makeCanvasTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#f2efe8';
     ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 4200; i += 1) {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, 'rgba(92, 86, 78, 0.06)');
+    grad.addColorStop(0.25, 'rgba(255, 255, 255, 0.02)');
+    grad.addColorStop(0.8, 'rgba(255, 255, 255, 0.0)');
+    grad.addColorStop(1.0, 'rgba(72, 66, 58, 0.08)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 12000; i += 1) {
       const x = Math.random() * w;
       const y = Math.random() * h;
-      const a = Math.random() * 0.048;
-      ctx.fillStyle = Math.random() > 0.5 ? `rgba(255,252,245,${a})` : `rgba(128,104,76,${a})`;
+      const a = Math.random() * 0.055;
+      ctx.fillStyle = Math.random() > 0.48 ? `rgba(255,255,252,${a})` : `rgba(94,88,80,${a})`;
       ctx.fillRect(x, y, 2, 2);
+    }
+    ctx.fillStyle = 'rgba(105, 98, 90, 0.14)';
+    for (let y = 128; y < h; y += 128) {
+      ctx.fillRect(0, y, w, 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.fillRect(0, y + 2, w, 1);
+      ctx.fillStyle = 'rgba(105, 98, 90, 0.14)';
     }
   }, 2, 2);
 
-  // Dressed South Indian grey-warm granite plinth & pillars
-  const granite = makeCanvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#736d65';
+  // Flamed South Indian charcoal-grey granite with crystalline mineral speckles
+  const granite = makeCanvasTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#3b3d3c';
     ctx.fillRect(0, 0, w, h);
-    const rows = 6;
+    const rows = 8;
     const rowH = h / rows;
-    const tones = ['#847e75', '#78726a', '#918a80', '#6d6760', '#8a8379'];
+    const tones = ['#5a5d5c', '#4e5150', '#666967', '#535655', '#616362'];
     for (let r = 0; r < rows; r += 1) {
-      let x = (r % 2) * -36;
+      let x = (r % 2) * -64;
       while (x < w) {
-        const bw = 54 + Math.floor(Math.random() * 44);
+        const bw = 96 + Math.floor(Math.random() * 76);
         ctx.fillStyle = tones[Math.floor(Math.random() * tones.length)];
-        ctx.fillRect(x + 2, r * rowH + 2, bw - 3, rowH - 3);
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
-        ctx.fillRect(x + 2, r * rowH + 2, bw - 3, 4);
+        ctx.fillRect(x + 3, r * rowH + 3, bw - 5, rowH - 5);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillRect(x + 3, r * rowH + 3, bw - 5, 4);
+        ctx.fillStyle = 'rgba(0,0,0,0.16)';
+        ctx.fillRect(x + 3, r * rowH + rowH - 6, bw - 5, 3);
         x += bw;
       }
     }
+    for (let i = 0; i < 14000; i += 1) {
+      const x = Math.random() * w;
+      const y = Math.random() * h;
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(235,235,230,0.09)' : 'rgba(22,24,23,0.14)';
+      ctx.fillRect(x, y, 2, 2);
+    }
   }, 2, 1.5);
 
-  // Classic Mangalore terracotta clay roof tiles (overlapping curved ribs)
-  const mangaloreTile = makeCanvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#8b3e24';
+  // Deep kiln-aged Mangalore clay roof tiles (mahogany / burnt espresso terracotta)
+  const mangaloreTile = makeCanvasTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#471e15';
     ctx.fillRect(0, 0, w, h);
     const cols = 8;
-    const rows = 7;
+    const rows = 8;
     const cw = w / cols;
     const rh = h / rows;
-    const tones = ['#a84829', '#b65230', '#9a4024', '#c05a36', '#a34427'];
+    const tones = ['#6a2b1d', '#763222', '#5f2518', '#803827', '#67291c', '#5a2216'];
     for (let r = 0; r < rows; r += 1) {
       for (let c = 0; c < cols; c += 1) {
         const x = c * cw;
         const y = r * rh;
-        const base = tones[(r * 3 + c * 5) % tones.length];
+        const base = tones[(r * 3 + c * 7) % tones.length];
         const grad = ctx.createLinearGradient(x, y, x + cw, y);
-        grad.addColorStop(0.0, '#722f1a');
-        grad.addColorStop(0.32, base);
-        grad.addColorStop(0.6, '#d06c44');
-        grad.addColorStop(0.88, base);
-        grad.addColorStop(1.0, '#6c2b17');
+        grad.addColorStop(0.0, '#36150e');
+        grad.addColorStop(0.28, base);
+        grad.addColorStop(0.56, '#92422e');
+        grad.addColorStop(0.84, base);
+        grad.addColorStop(1.0, '#2e110b');
         ctx.fillStyle = grad;
-        ctx.fillRect(x, y + 2, cw, rh - 2);
-        // Overlapping bottom shadow lip
-        ctx.fillStyle = 'rgba(52, 18, 8, 0.36)';
-        ctx.fillRect(x, y + rh - 5, cw, 5);
+        ctx.fillRect(x, y + 3, cw, rh - 3);
+        ctx.fillStyle = (r + c) % 3 === 0 ? 'rgba(30,12,8,0.14)' : 'rgba(220,140,100,0.06)';
+        ctx.fillRect(x + 6, y + 8, cw - 12, rh - 16);
+        ctx.fillStyle = 'rgba(22, 8, 4, 0.5)';
+        ctx.fillRect(x, y + rh - 8, cw, 8);
       }
     }
   }, 3, 2);
 
-  // Athangudi-inspired geometric verandah floor tiles (ochre, terracotta, cream)
+  // Heritage Athangudi geometric verandah tiles (deep oxblood maroon, muted gold & ivory)
   const athangudi = makeCanvasTexture(256, 256, (ctx, w, h) => {
     const n = 4;
     const s = w / n;
@@ -138,10 +161,9 @@ function createTextures() {
       for (let c = 0; c < n; c += 1) {
         const x = c * s;
         const y = r * s;
-        ctx.fillStyle = (r + c) % 2 === 0 ? '#a8472a' : '#e8d7b6';
+        ctx.fillStyle = (r + c) % 2 === 0 ? '#6e2820' : '#e6dfd0';
         ctx.fillRect(x, y, s, s);
-        // Diamond floral center
-        ctx.fillStyle = (r + c) % 2 === 0 ? '#e8d7b6' : '#c78c3c';
+        ctx.fillStyle = (r + c) % 2 === 0 ? '#e6dfd0' : '#b2863e';
         ctx.beginPath();
         ctx.moveTo(x + s / 2, y + 8);
         ctx.lineTo(x + s - 8, y + s / 2);
@@ -149,54 +171,60 @@ function createTextures() {
         ctx.lineTo(x + 8, y + s / 2);
         ctx.closePath();
         ctx.fill();
-        ctx.fillStyle = '#4a2b1d';
+        ctx.fillStyle = '#2d221c';
         ctx.beginPath();
         ctx.arc(x + s / 2, y + s / 2, 7, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(65,38,22,0.28)';
+        ctx.strokeStyle = 'rgba(38,24,18,0.34)';
         ctx.lineWidth = 2;
         ctx.strokeRect(x, y, s, s);
       }
     }
   }, 2.5, 1.2);
 
-  // Burma teak wood grain
-  const wood = makeCanvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#734424';
+  // Rich oiled aged Burma teak / dark walnut wood grain
+  const wood = makeCanvasTexture(512, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#4e2b18';
     ctx.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 2) {
-      const shade = Math.sin(y * 0.21) * 10 + (Math.random() - 0.5) * 13;
-      ctx.fillStyle = `rgb(${115 + shade}, ${68 + shade * 0.65}, ${36 + shade * 0.45})`;
+      const wave = Math.sin(y * 0.17) * 9 + Math.sin(y * 0.05) * 6;
+      const noise = (Math.random() - 0.5) * 14;
+      const d = wave + noise;
+      ctx.fillStyle = `rgb(${Math.max(40, 82 + d)}, ${Math.max(22, 46 + d * 0.6)}, ${Math.max(12, 26 + d * 0.42)})`;
       ctx.fillRect(0, y, w, 2);
     }
   }, 1, 2);
 
-  // Interlocking warm stone pavers
-  const pavers = makeCanvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#beb3a2';
+  // Natural honed ash-grey & warm taupe interlocking stone pavers
+  const pavers = makeCanvasTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#8b8880';
     ctx.fillRect(0, 0, w, h);
     const cols = 4;
     const rows = 6;
     const cw = w / cols;
     const rh = h / rows;
-    const tones = ['#ddd2bf', '#d2c6b0', '#e3d9c8', '#cbbda5'];
+    const tones = ['#c8c3b8', '#bdb7ab', '#cfc9be', '#b5afa3', '#c2bcb1'];
     for (let r = 0; r < rows; r += 1) {
       const offset = (r % 2) * (cw / 2);
       for (let c = -1; c <= cols; c += 1) {
         ctx.fillStyle = tones[Math.floor(Math.random() * tones.length)];
-        ctx.fillRect(c * cw + offset + 3, r * rh + 3, cw - 6, rh - 6);
+        ctx.fillRect(c * cw + offset + 4, r * rh + 4, cw - 8, rh - 8);
       }
+    }
+    for (let i = 0; i < 6500; i += 1) {
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(40,38,34,0.08)';
+      ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
     }
   }, 2, 3);
 
-  // Natural lawn grass
+  // Rich tropical emerald-olive lawn grass
   const grass = makeCanvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#78915c';
+    ctx.fillStyle = '#5e7a48';
     ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 6500; i += 1) {
+    for (let i = 0; i < 7000; i += 1) {
       const x = Math.random() * w;
       const y = Math.random() * h;
-      const tones = ['#68824e', '#829c66', '#728b57', '#8aa36d', '#627a48'];
+      const tones = ['#4e6a3a', '#688450', '#587243', '#728f57', '#486234'];
       ctx.fillStyle = tones[Math.floor(Math.random() * tones.length)];
       ctx.fillRect(x, y, 2, 3);
     }
@@ -225,7 +253,6 @@ function createTextures() {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // Outer lotus-like loops
     for (let i = 0; i < 8; i += 1) {
       const a = (i * Math.PI) / 4;
       const px = cx + Math.cos(a) * 66;
@@ -234,7 +261,6 @@ function createTextures() {
       ctx.arc(px, py, 28, 0, Math.PI * 2);
       ctx.stroke();
     }
-    // Star diamond
     ctx.beginPath();
     ctx.moveTo(cx, cy - 82);
     ctx.lineTo(cx + 82, cy);
@@ -243,14 +269,13 @@ function createTextures() {
     ctx.closePath();
     ctx.stroke();
 
-    // Inner cross square + red kavi accent center
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(Math.PI / 4);
     ctx.strokeRect(-42, -42, 84, 84);
     ctx.restore();
 
-    ctx.fillStyle = '#b94126';
+    ctx.fillStyle = '#8e2d20';
     ctx.beginPath();
     ctx.arc(cx, cy, 18, 0, Math.PI * 2);
     ctx.fill();
@@ -258,7 +283,6 @@ function createTextures() {
     ctx.beginPath();
     ctx.arc(cx, cy, 7, 0, Math.PI * 2);
     ctx.fill();
-    // Pulli dots
     for (let i = 0; i < 8; i += 1) {
       const a = (i * Math.PI) / 4;
       ctx.beginPath();
@@ -267,9 +291,9 @@ function createTextures() {
     }
   }, 1, 1);
 
-  // Terracotta jali / breeze-block screen pattern (with real see-through cutouts)
+  // Deep kiln-fired terracotta jali breeze-block screen
   const jali = makeCanvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#a84d2c';
+    ctx.fillStyle = '#7c3423';
     ctx.fillRect(0, 0, w, h);
     const n = 4;
     const s = w / n;
@@ -288,7 +312,7 @@ function createTextures() {
       }
     }
     ctx.globalCompositeOperation = 'source-over';
-    ctx.strokeStyle = 'rgba(255,210,180,0.22)';
+    ctx.strokeStyle = 'rgba(245,195,165,0.22)';
     ctx.lineWidth = 3;
     for (let r = 0; r < n; r += 1) {
       for (let c = 0; c < n; c += 1) {
@@ -301,12 +325,11 @@ function createTextures() {
 }
 
 /**
- * Scroll-driven Tamil Nadu style 3D residence (Chettinad-meets-modern villa):
- * - Mangalore terracotta clay-tile sloped roofs & window chajja weather shades
- * - Front thinnai portico with Athangudi patterned tiles & turned teakwood pillars
+ * Scroll-driven Tamil Nadu style 3D house (limestone stucco, charcoal-slate,
+ * aged mahogany Mangalore clay tiles, dark Burma teak & kiln-fired jali):
+ * - Thinnai portico with Athangudi patterned tiles & turned Chettinad teak pillars
  * - Carved Burma teak main door (vaasal), brass knockers, lantern & threshold kolam
- * - Terracotta jali breeze-block screen, ochre trim bands & wrought-iron balcony
- * - Coconut palms, mango/neem shade trees & flowering bougainvillea shrubs
+ * - Wrought-iron balcony, Coconut Palms, shade trees & flowering bougainvillea shrubs
  */
 export default function House3D({ progressRef, reducedMotion = false }) {
   const mountRef = useRef(null);
@@ -348,13 +371,13 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     const hemi = new THREE.HemisphereLight(0xfffaf0, 0xc3b096, 1.08);
     scene.add(hemi);
 
-    const sun = new THREE.DirectionalLight(0xffedd0, 2.6);
+    const sun = new THREE.DirectionalLight(0xffedd0, 2.65);
     sun.position.set(11, 15, 10);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.camera.left = -12;
-    sun.shadow.camera.right = 12;
-    sun.shadow.camera.top = 12;
+    sun.shadow.camera.left = -13;
+    sun.shadow.camera.right = 13;
+    sun.shadow.camera.top = 13;
     sun.shadow.camera.bottom = -12;
     sun.shadow.camera.near = 2;
     sun.shadow.camera.far = 42;
@@ -371,70 +394,74 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     porchLight.position.set(-0.35, 2.35, 3.35);
     scene.add(porchLight);
 
-    // ── PBR Materials ───────────────────────────────────────
+    // ── PBR Materials (Limestone, Slate, Aged Mahogany & Dark Teak) ──
     const mat = {
       wall: new THREE.MeshStandardMaterial({
         map: textures.plaster,
         bumpMap: textures.plaster,
-        bumpScale: 0.014,
-        roughness: 0.88,
+        bumpScale: 0.028,
+        roughness: 0.9,
       }),
       wallCream: new THREE.MeshStandardMaterial({
         map: textures.plaster,
-        color: 0xf0e1c4,
+        color: 0xdcd6cb,
         bumpMap: textures.plaster,
-        bumpScale: 0.014,
-        roughness: 0.88,
+        bumpScale: 0.028,
+        roughness: 0.9,
       }),
       trimOchre: new THREE.MeshStandardMaterial({
-        color: 0xc58546,
-        roughness: 0.82,
+        color: 0x3b3e40,
+        roughness: 0.72,
+        metalness: 0.12,
       }),
       granite: new THREE.MeshStandardMaterial({
         map: textures.granite,
         bumpMap: textures.granite,
-        bumpScale: 0.032,
-        roughness: 0.9,
+        bumpScale: 0.055,
+        roughness: 0.86,
       }),
       clayTile: new THREE.MeshStandardMaterial({
         map: textures.mangaloreTile,
         bumpMap: textures.mangaloreTile,
-        bumpScale: 0.055,
-        roughness: 0.78,
+        bumpScale: 0.085,
+        roughness: 0.74,
       }),
       terracotta: new THREE.MeshStandardMaterial({
-        color: 0xa64928,
-        roughness: 0.8,
+        color: 0x45494c,
+        roughness: 0.78,
+        metalness: 0.08,
       }),
       athangudi: new THREE.MeshStandardMaterial({
         map: textures.athangudi,
-        roughness: 0.36,
-        metalness: 0.06,
+        roughness: 0.32,
+        metalness: 0.08,
       }),
       wood: new THREE.MeshStandardMaterial({
         map: textures.wood,
         bumpMap: textures.wood,
-        bumpScale: 0.025,
-        roughness: 0.54,
+        bumpScale: 0.04,
+        roughness: 0.44,
       }),
       woodDark: new THREE.MeshStandardMaterial({
         map: textures.wood,
-        color: 0x5c3419,
-        roughness: 0.5,
+        color: 0x472816,
+        bumpMap: textures.wood,
+        bumpScale: 0.04,
+        roughness: 0.42,
       }),
-      darkIron: new THREE.MeshStandardMaterial({ color: 0x262422, roughness: 0.38, metalness: 0.68 }),
-      slab: new THREE.MeshStandardMaterial({ color: 0x544b43, roughness: 0.8 }),
-      rcc: new THREE.MeshStandardMaterial({ color: 0x918d84, roughness: 0.88 }),
-      coping: new THREE.MeshStandardMaterial({ color: 0xdfd5c3, roughness: 0.84 }),
-      brass: new THREE.MeshStandardMaterial({ color: 0xcfa04c, roughness: 0.24, metalness: 0.88 }),
+      darkIron: new THREE.MeshStandardMaterial({ color: 0x222526, roughness: 0.34, metalness: 0.74 }),
+      slab: new THREE.MeshStandardMaterial({ color: 0x404345, roughness: 0.8 }),
+      rcc: new THREE.MeshStandardMaterial({ color: 0x878580, roughness: 0.88 }),
+      coping: new THREE.MeshStandardMaterial({ color: 0xd5d1c8, roughness: 0.84 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc99c4e, roughness: 0.24, metalness: 0.88 }),
       glass: new THREE.MeshPhysicalMaterial({
-        color: 0x91acb6,
-        metalness: 0.08,
-        roughness: 0.08,
-        transmission: 0.32,
+        color: 0x7e9da8,
+        metalness: 0.1,
+        roughness: 0.06,
+        transmission: 0.34,
         transparent: true,
-        opacity: 0.78,
-        reflectivity: 0.9,
+        opacity: 0.82,
+        reflectivity: 0.92,
       }),
       interiorWarm: new THREE.MeshStandardMaterial({
         color: 0xf4dfbd,
@@ -450,8 +477,8 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       paver: new THREE.MeshStandardMaterial({
         map: textures.pavers,
         bumpMap: textures.pavers,
-        bumpScale: 0.024,
-        roughness: 0.92,
+        bumpScale: 0.042,
+        roughness: 0.9,
       }),
       sandyPlot: new THREE.MeshStandardMaterial({
         map: textures.sandyPlot,
@@ -517,43 +544,34 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       return m;
     };
 
-    // Turned Chettinad-style teakwood portico pillar on a carved granite base
     const addChettinadPillar = (x, baseY, z, height, parent) => {
       const g = new THREE.Group();
       g.position.set(x, baseY, z);
-      // Square dressed granite pedestal
       addBox(0.36, 0.24, 0.36, mat.granite, 0, 0.12, 0, g);
       addBox(0.3, 0.08, 0.3, mat.coping, 0, 0.28, 0, g);
-      // Brass collar ring
       const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.145, 0.09, 14), mat.brass);
       collar.position.y = 0.365;
       collar.castShadow = true;
       g.add(collar);
-      // Tapered turned Burma teak shaft
       const shaftH = height - 0.72;
       const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.12, shaftH, 14), mat.wood);
       shaft.position.y = 0.41 + shaftH / 2;
       shaft.castShadow = true;
       g.add(shaft);
-      // Mid decorative ring
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.022, 8, 16), mat.brass);
       ring.rotation.x = Math.PI / 2;
       ring.position.y = 0.41 + shaftH * 0.62;
       g.add(ring);
-      // Flared wooden capital bracket (Chettinad poodi)
       addBox(0.28, 0.12, 0.28, mat.woodDark, 0, height - 0.25, 0, g);
       addBox(0.42, 0.1, 0.22, mat.woodDark, 0, height - 0.13, 0, g);
       addBox(0.22, 0.1, 0.42, mat.woodDark, 0, height - 0.13, 0, g);
       parent.add(g);
     };
 
-    // Sloped Mangalore clay-tile pyramid/hip roof helper
     const addHipRoof = (w, d, h, x, baseY, z, parent) => {
       const g = new THREE.Group();
       g.position.set(x, baseY, z);
-      // Wooden soffit/fascia base
       addBox(w + 0.1, 0.1, d + 0.1, mat.woodDark, 0, 0.05, 0, g);
-      // 4-sided pyramid stretched to rectangle (crisp Mangalore tile hip roof)
       const cone = new THREE.Mesh(new THREE.ConeGeometry(0.72, h, 4), mat.clayTile);
       cone.rotation.y = Math.PI / 4;
       cone.scale.set(w * 0.98, 1, d * 0.98);
@@ -561,7 +579,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       cone.castShadow = true;
       cone.receiveShadow = true;
       g.add(cone);
-      // Terracotta ridge cap & decorative brass finial (kalasam)
       addBox(Math.max(0.28, w * 0.22), 0.12, 0.18, mat.terracotta, 0, 0.1 + h, 0, g);
       const finial = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), mat.brass);
       finial.position.set(0, 0.22 + h, 0);
@@ -570,20 +587,16 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       return g;
     };
 
-    // Tamil Nadu recessed window with teak frame & sloped Mangalore chajja sunshade
     const makeTamilWindow = (w, h, x, y, z, ry = 0, hasShade = true) => {
       const g = new THREE.Group();
       g.position.set(x, y, z);
       g.rotation.y = ry;
-      // Warm interior backing
       const back = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.1, h - 0.1), mat.interiorWarm);
       back.position.z = -0.05;
       g.add(back);
-      // Reflective glass
       const pane = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.1, h - 0.1), mat.glass);
       pane.position.z = 0.015;
       g.add(pane);
-      // Rich teakwood window frame & subtle cross-mullions
       const f = 0.08;
       addBox(w, f, 0.15, mat.woodDark, 0, h / 2 - f / 2, -0.01, g);
       addBox(w, f, 0.15, mat.woodDark, 0, -h / 2 + f / 2, -0.01, g);
@@ -591,13 +604,10 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       addBox(f, h, 0.15, mat.woodDark, w / 2 - f / 2, 0, -0.01, g);
       addBox(0.045, h - f * 2, 0.09, mat.woodDark, 0, 0, 0.01, g);
       addBox(w - f * 2, 0.04, 0.08, mat.woodDark, 0, 0.18, 0.01, g);
-      // Stone projecting sill
       addBox(w + 0.16, 0.07, 0.24, mat.coping, 0, -h / 2 - 0.035, 0.06, g);
-      // Sloped Mangalore clay-tile weather shade (chajja) — classic Tamil Nadu touch!
       if (hasShade) {
         const shade = addBox(w + 0.36, 0.08, 0.56, mat.clayTile, 0, h / 2 + 0.16, 0.22, g);
         shade.rotation.x = 0.32;
-        // Carved wooden side corbel brackets
         addBox(0.07, 0.2, 0.34, mat.woodDark, -w / 2 - 0.04, h / 2 + 0.02, 0.14, g);
         addBox(0.07, 0.2, 0.34, mat.woodDark, w / 2 + 0.04, h / 2 + 0.02, 0.14, g);
       }
@@ -624,7 +634,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     lawn.receiveShadow = true;
     root.add(lawn);
 
-    // Vasthu 3x3 layout lines & corner pegs
     const vasthuLines = new THREE.Group();
     const gridPts = [];
     const gx0 = -3.95;
@@ -652,24 +661,19 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     });
     root.add(vasthuLines);
 
-    // Dressed granite plinth extending forward into the front thinnai sit-out!
     const plinthGroup = new THREE.Group();
     addBox(6.7, 0.48, 5.45, mat.granite, -0.25, 0.24, 0, plinthGroup);
-    // Front thinnai / verandah stepped plinth deck
     addBox(6.4, 0.44, 1.65, mat.granite, -0.35, 0.22, 3.2, plinthGroup);
-    // Athangudi patterned verandah floor surface
     addBox(6.24, 0.05, 1.56, mat.athangudi, -0.35, 0.46, 3.2, plinthGroup);
-    // Granite entry steps leading up from front walkway
     addBox(2.4, 0.15, 0.56, mat.coping, -0.35, 0.075, 4.46, plinthGroup);
     addBox(2.2, 0.3, 0.48, mat.coping, -0.35, 0.15, 4.14, plinthGroup);
-    // RCC footing pads
     [[-3.08, -2.2], [-0.25, -2.2], [2.58, -2.2], [-3.08, 2.2], [2.58, 2.2]].forEach(([cx, cz]) => {
       addBox(0.54, 0.12, 0.54, mat.rcc, cx, 0.52, cz, plinthGroup);
     });
     root.add(plinthGroup);
 
     // ════════════════════════════════════════════════════════
-    // STAGE 2: STRUCTURE (RCC frame, lime-cream walls, crane)
+    // STAGE 2: STRUCTURE (RCC frame, limestone walls, crane)
     // ════════════════════════════════════════════════════════
     const gfColsGroup = new THREE.Group();
     gfColsGroup.position.y = 0.48;
@@ -679,32 +683,26 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     ].forEach(([cx, cz]) => {
       addBox(0.28, 2.42, 0.28, mat.rcc, cx, 1.21, cz, gfColsGroup);
     });
-    // Carport columns on right
     addBox(0.16, 2.42, 0.16, mat.woodDark, 5.0, 1.21, 2.2, gfColsGroup);
     addBox(0.16, 2.42, 0.16, mat.woodDark, 5.0, 1.21, -1.55, gfColsGroup);
     root.add(gfColsGroup);
 
-    // Ground floor warm cream walls + terracotta lower dado band
     const gfWallsGroup = new THREE.Group();
     gfWallsGroup.position.y = 0.48;
     addBox(6.0, 2.38, 4.7, mat.wallCream, -0.25, 1.19, 0, gfWallsGroup);
-    // Warm dressed-granite accent panel right of main doorway
     addBox(1.85, 2.38, 0.14, mat.granite, 1.78, 1.19, 2.39, gfWallsGroup);
-    // Low thinnai parapet side benches (classic Tamil Nadu sit-out seats!)
     addBox(0.32, 0.48, 1.32, mat.coping, -3.3, 0.24, 3.22, gfWallsGroup);
     addBox(0.32, 0.48, 1.32, mat.coping, 2.62, 0.24, 3.22, gfWallsGroup);
     addBox(1.65, 0.42, 0.42, mat.terracotta, -2.35, 0.21, 3.74, gfWallsGroup);
     addBox(1.65, 0.42, 0.42, mat.terracotta, 1.65, 0.21, 3.74, gfWallsGroup);
     root.add(gfWallsGroup);
 
-    // Mid-floor slab + ochre belt cornice molding + side carport slab
     const midSlabGroup = new THREE.Group();
     addBox(6.75, 0.26, 5.45, mat.slab, -0.25, 2.98, 0.08, midSlabGroup);
     addBox(6.88, 0.1, 5.58, mat.trimOchre, -0.25, 2.88, 0.08, midSlabGroup);
     addBox(2.72, 0.16, 4.4, mat.slab, 3.88, 2.82, 0.35, midSlabGroup);
     root.add(midSlabGroup);
 
-    // First floor RCC columns
     const ffColsGroup = new THREE.Group();
     ffColsGroup.position.y = 3.1;
     [
@@ -715,15 +713,12 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     });
     root.add(ffColsGroup);
 
-    // First floor warm ivory plaster walls
     const ffWallsGroup = new THREE.Group();
     ffWallsGroup.position.y = 3.1;
     addBox(5.85, 2.32, 4.6, mat.wall, -0.4, 1.16, -0.05, ffWallsGroup);
-    // Warm ochre decorative lintel band around upper storey
     addBox(6.0, 0.12, 4.74, mat.trimOchre, -0.4, 2.26, -0.05, ffWallsGroup);
     root.add(ffWallsGroup);
 
-    // Tower crane (Stage 2 build drama, retracts in Stage 3)
     const craneGroup = new THREE.Group();
     craneGroup.position.set(-5.2, 0, -3.2);
     addBox(1.4, 0.22, 1.4, mat.rcc, 0, 0.11, 0, craneGroup);
@@ -744,7 +739,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     craneGroup.add(craneJib);
     root.add(craneGroup);
 
-    // Subtle steel scaffolding accents during Stage 2
     const scaffoldGroup = new THREE.Group();
     [-3.75, -2.0, -0.25].forEach((sx) => {
       addBox(0.05, 5.5, 0.05, mat.scaffoldLine, sx, 2.75, 2.9, scaffoldGroup);
@@ -758,25 +752,21 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     // STAGE 3: ELEVATION (Mangalore roofs, pillars, jali, gate)
     // ════════════════════════════════════════════════════════
     const roofGroup = new THREE.Group();
-    // Main roof slab + ochre cornice + terracotta-capped parapet walls
     addBox(6.65, 0.26, 5.5, mat.slab, -0.35, 5.54, 0.05, roofGroup);
     addBox(6.8, 0.11, 5.65, mat.trimOchre, -0.35, 5.42, 0.05, roofGroup);
     addBox(6.5, 0.56, 0.18, mat.wall, -0.35, 5.95, 2.7, roofGroup);
     addBox(6.5, 0.56, 0.18, mat.wall, -0.35, 5.95, -2.6, roofGroup);
     addBox(0.18, 0.56, 5.48, mat.wall, -3.51, 5.95, 0.05, roofGroup);
     addBox(0.18, 0.56, 5.48, mat.wall, 2.81, 5.95, 0.05, roofGroup);
-    // Warm terracotta clay coping around roof parapet
     addBox(6.62, 0.09, 0.28, mat.terracotta, -0.35, 6.26, 2.7, roofGroup);
     addBox(6.62, 0.09, 0.28, mat.terracotta, -0.35, 6.26, -2.6, roofGroup);
     addBox(0.28, 0.09, 5.58, mat.terracotta, -3.51, 6.26, 0.05, roofGroup);
     addBox(0.28, 0.09, 5.58, mat.terracotta, 2.81, 6.26, 0.05, roofGroup);
 
-    // Terrace staircase mandapam crowned with a sloped Mangalore clay-tile hip roof!
     addBox(3.15, 1.55, 2.85, mat.wallCream, -1.45, 6.45, -0.6, roofGroup);
     addBox(0.95, 1.52, 0.1, mat.woodDark, -0.05, 6.4, 0.84, roofGroup);
     addHipRoof(3.85, 3.55, 1.15, -1.45, 7.22, -0.6, roofGroup);
 
-    // Terrace open sit-out teak pavilion + small sloped clay tile skirt on right
     addBox(2.55, 0.12, 0.12, mat.woodDark, 1.48, 6.72, 2.15, roofGroup);
     addBox(2.55, 0.12, 0.12, mat.woodDark, 1.48, 6.72, -0.15, roofGroup);
     addBox(0.12, 1.15, 0.12, mat.woodDark, 2.65, 6.14, 2.15, roofGroup);
@@ -785,7 +775,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       addBox(0.09, 0.11, 2.55, mat.wood, 0.35 + i * 0.32, 6.81, 1.0, roofGroup);
     }
 
-    // Rooftop solar water heater (realistic Tamil Nadu detail!)
     const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.1, 16), mat.steel);
     tank.rotation.z = Math.PI / 2;
     tank.position.set(1.45, 6.22, -1.45);
@@ -794,56 +783,42 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     const panel = addBox(1.18, 0.06, 0.82, mat.solarPanel, 1.45, 5.95, -0.92, roofGroup);
     panel.rotation.x = 0.42;
 
-    // Front portico sloped Mangalore clay-tile canopy!
     const porticoRoof = new THREE.Group();
     const pSlope = addBox(6.8, 0.14, 2.05, mat.clayTile, -0.35, 3.06, 3.25, porticoRoof);
     pSlope.rotation.x = 0.32;
-    // Wooden fascia edge trim along front eave
     addBox(6.88, 0.12, 0.1, mat.woodDark, -0.35, 2.74, 4.18, porticoRoof);
-    // Decorative terracotta ridge strip against wall
     addBox(6.84, 0.1, 0.16, mat.terracotta, -0.35, 3.38, 2.38, porticoRoof);
-    // Carport sloped clay-tile fascia skirt
     const cSlope = addBox(2.85, 0.12, 4.5, mat.clayTile, 3.88, 2.94, 0.35, porticoRoof);
     cSlope.rotation.z = -0.1;
     roofGroup.add(porticoRoof);
     root.add(roofGroup);
 
-    // Turned Chettinad teakwood portico pillars + terracotta jali screen + accent fins
     const heritageGroup = new THREE.Group();
     [-2.95, -1.42, 0.72, 2.25].forEach((px) => {
       addChettinadPillar(px, 0.46, 3.82, 2.34, heritageGroup);
     });
-    // Subtle carved wooden beam spanning across the 4 pillar capitals
     addBox(5.75, 0.16, 0.2, mat.woodDark, -0.35, 2.74, 3.82, heritageGroup);
-    // Vertical terracotta corner framing fins
     addBox(0.46, 5.2, 0.38, mat.terracotta, 2.58, 3.04, 2.26, heritageGroup);
     addBox(0.46, 5.2, 0.38, mat.terracotta, -3.28, 3.04, 2.22, heritageGroup);
-    // Iconic South Indian terracotta jali breeze-block screen flanking upper balcony
     const jaliScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.18, 2.24), mat.jali);
     jaliScreen.position.set(1.94, 4.24, 2.33);
     heritageGroup.add(jaliScreen);
-    // Frame around jali screen
     addBox(1.26, 0.08, 0.14, mat.woodDark, 1.94, 5.38, 2.33, heritageGroup);
     addBox(1.26, 0.08, 0.14, mat.woodDark, 1.94, 3.12, 2.33, heritageGroup);
     addBox(0.08, 2.32, 0.14, mat.woodDark, 1.33, 4.24, 2.33, heritageGroup);
     addBox(0.08, 2.32, 0.14, mat.woodDark, 2.55, 4.24, 2.33, heritageGroup);
     root.add(heritageGroup);
 
-    // Traditional teakwood windows with sloped Mangalore chajja weather shades on all 4 sides
     const windows = [
-      // Front
-      makeTamilWindow(1.38, 1.32, -2.02, 1.72, 2.4, 0, false), // tucked under portico roof
+      makeTamilWindow(1.38, 1.32, -2.02, 1.72, 2.4, 0, false),
       makeTamilWindow(1.06, 1.26, 1.78, 1.72, 2.48, 0, false),
       makeTamilWindow(1.52, 1.38, -2.0, 4.3, 2.3, 0, true),
       makeTamilWindow(1.32, 1.38, -0.1, 4.3, 2.3, 0, true),
       makeTamilWindow(0.86, 0.78, -1.45, 6.48, 0.85, 0, false),
-      // Right side
       makeTamilWindow(1.25, 1.25, 2.78, 1.72, -0.65, Math.PI / 2, true),
       makeTamilWindow(1.35, 1.35, 2.54, 4.3, 0.2, Math.PI / 2, true),
-      // Left side
       makeTamilWindow(1.3, 1.28, -3.28, 1.72, -0.45, -Math.PI / 2, true),
       makeTamilWindow(1.3, 1.35, -3.35, 4.3, 0.1, -Math.PI / 2, true),
-      // Rear
       makeTamilWindow(1.35, 1.28, -1.55, 1.72, -2.38, Math.PI, true),
       makeTamilWindow(1.15, 1.28, 1.05, 1.72, -2.38, Math.PI, true),
       makeTamilWindow(1.4, 1.35, -1.45, 4.3, -2.38, Math.PI, true),
@@ -851,19 +826,15 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     ];
     windows.forEach((w) => root.add(w));
 
-    // Upper balcony deck with classic wrought-iron balusters & teak handrail
     const balconyGroup = new THREE.Group();
     addBox(4.5, 0.2, 1.35, mat.coping, -1.0, 3.16, 2.9, balconyGroup);
-    // Corner balcony masonry posts with brass finial balls
     [-3.18, 1.18].forEach((px) => {
       addBox(0.24, 0.98, 0.24, mat.wallCream, px, 3.74, 3.5, balconyGroup);
       addBox(0.3, 0.08, 0.3, mat.terracotta, px, 4.26, 3.5, balconyGroup);
     });
-    // Teak top handrail & bottom iron rail
     addBox(4.32, 0.07, 0.1, mat.woodDark, -1.0, 4.18, 3.5, balconyGroup);
     addBox(4.32, 0.05, 0.06, mat.darkIron, -1.0, 3.38, 3.5, balconyGroup);
     addBox(0.1, 0.07, 1.25, mat.woodDark, -3.18, 4.18, 2.9, balconyGroup);
-    // Wrought-iron vertical balusters
     for (let x = -2.92; x <= 0.98; x += 0.28) {
       addBox(0.035, 0.82, 0.035, mat.darkIron, x, 3.77, 3.5, balconyGroup);
     }
@@ -872,23 +843,19 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     }
     root.add(balconyGroup);
 
-    // Traditional Tamil Nadu compound wall (terracotta tile cap, granite pillars, teak-slat gate)
     const compoundGroup = new THREE.Group();
     addBox(1.85, 0.04, 4.2, mat.paver, -0.35, 0.025, 5.5, compoundGroup);
     addBox(2.8, 0.04, 5.5, mat.paver, 3.05, 0.025, 4.25, compoundGroup);
-    addBox(3.55, 1.08, 0.22, mat.wallCream, -3.72, 0.54, 6.75, compoundGroup);
-    addBox(1.25, 1.08, 0.22, mat.wallCream, 5.12, 0.54, 6.75, compoundGroup);
-    // Terracotta sloped clay cap on compound walls
+    addBox(3.55, 1.08, 0.22, mat.wall, -3.72, 0.54, 6.75, compoundGroup);
+    addBox(1.25, 1.08, 0.22, mat.wall, 5.12, 0.54, 6.75, compoundGroup);
     addBox(3.65, 0.11, 0.34, mat.terracotta, -3.72, 1.12, 6.75, compoundGroup);
     addBox(1.35, 0.11, 0.34, mat.terracotta, 5.12, 1.12, 6.75, compoundGroup);
-    // Granite entrance pillars with warm glowing lamp caps
     [[-5.55, 6.75], [-1.92, 6.75], [1.45, 6.75], [4.55, 6.75], [5.78, 6.75]].forEach(([px, pz]) => {
       addBox(0.42, 1.38, 0.42, mat.granite, px, 0.69, pz, compoundGroup);
       addBox(0.5, 0.09, 0.5, mat.terracotta, px, 1.42, pz, compoundGroup);
       addBox(0.2, 0.11, 0.2, mat.bulb, px, 1.52, pz, compoundGroup);
       addBox(0.28, 0.04, 0.28, mat.brass, px, 1.59, pz, compoundGroup);
     });
-    // Slatted teak & dark-iron main vehicle gate + wicket pedestrian gate
     addBox(2.8, 1.14, 0.06, mat.darkIron, 3.0, 0.62, 6.75, compoundGroup);
     for (let i = 0; i < 8; i += 1) {
       addBox(2.65, 0.08, 0.09, mat.wood, 3.0, 0.18 + i * 0.125, 6.75, compoundGroup);
@@ -901,21 +868,17 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     // STAGE 4: HANDOVER (vaasal door, kolam, palms, lanterns)
     // ════════════════════════════════════════════════════════
     const doorGroup = new THREE.Group();
-    // Ornate double Burma teak main door (`vaasal`)
     addBox(1.3, 2.16, 0.15, mat.woodDark, -0.35, 1.54, 2.41, doorGroup);
     addBox(0.5, 1.88, 0.04, mat.wood, -0.64, 1.54, 2.5, doorGroup);
     addBox(0.5, 1.88, 0.04, mat.wood, -0.06, 1.54, 2.5, doorGroup);
-    // Carved top lintel pediment (`nilai padi` / auspicious doorway crown)
     addBox(1.62, 0.14, 0.22, mat.woodDark, -0.35, 2.66, 2.42, doorGroup);
     addBox(1.74, 0.07, 0.26, mat.brass, -0.35, 2.75, 2.43, doorGroup);
-    // Twin brass handles/knockers
     const handleL = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.015, 8, 14), mat.brass);
     handleL.position.set(-0.5, 1.48, 2.54);
     doorGroup.add(handleL);
     const handleR = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.015, 8, 14), mat.brass);
     handleR.position.set(-0.2, 1.48, 2.54);
     doorGroup.add(handleR);
-    // Hanging brass portico lantern (`vilakku`) inside thinnai
     addBox(0.025, 0.36, 0.025, mat.brass, -0.35, 2.72, 3.28, doorGroup);
     const lanternBulb = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.2, 10), mat.bulb);
     lanternBulb.position.set(-0.35, 2.44, 3.28);
@@ -923,20 +886,17 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     const lanternCap = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.1, 8), mat.brass);
     lanternCap.position.set(-0.35, 2.57, 3.28);
     doorGroup.add(lanternCap);
-    // Twin brass wall lamps flanking main doorway
     [-1.22, 0.52].forEach((lx) => {
       addBox(0.1, 0.18, 0.1, mat.bulb, lx, 2.1, 2.48, doorGroup);
       addBox(0.14, 0.04, 0.14, mat.brass, lx, 2.21, 2.48, doorGroup);
       addBox(0.14, 0.04, 0.14, mat.brass, lx, 1.99, 2.48, doorGroup);
     });
-    // White threshold Kolam on the Athangudi landing right in front of the door!
     const kolamPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.18, 1.18), mat.kolam);
     kolamPlane.rotation.x = -Math.PI / 2;
     kolamPlane.position.set(-0.35, 0.495, 3.32);
     doorGroup.add(kolamPlane);
     root.add(doorGroup);
 
-    // Classic Coconut Palm tree helper (unmistakable Tamil Nadu skyline!)
     const makeCoconutPalm = (x, z, targetScale = 1, leanAngle = 0.14, leanYaw = 0.4) => {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
@@ -961,23 +921,19 @@ export default function House3D({ progressRef, reducedMotion = false }) {
 
       const crown = new THREE.Group();
       crown.position.set(cx, cy, 0);
-      // Coconuts cluster
       for (let c = 0; c < 4; c += 1) {
         const a = (c * Math.PI) / 2;
         const nut = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), mat.woodDark);
         nut.position.set(Math.cos(a) * 0.14, -0.14, Math.sin(a) * 0.14);
         crown.add(nut);
       }
-      // Graceful arching palm fronds
       const frondCount = 9;
       for (let i = 0; i < frondCount; i += 1) {
         const yaw = (i * Math.PI * 2) / frondCount;
         const frondGroup = new THREE.Group();
         frondGroup.rotation.y = yaw;
-        const pitch = i % 2 === 0 ? 0.28 : 0.62;
-        frondGroup.rotation.z = pitch;
-        const shape = new THREE.BoxGeometry(2.15, 0.04, 0.44);
-        const fMesh = new THREE.Mesh(shape, mat.palmLeaf);
+        frondGroup.rotation.z = i % 2 === 0 ? 0.28 : 0.62;
+        const fMesh = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.04, 0.44), mat.palmLeaf);
         fMesh.position.set(1.05, 0.16, 0);
         fMesh.rotation.z = -0.22;
         fMesh.castShadow = true;
@@ -993,7 +949,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       return g;
     };
 
-    // Lush neem/mango-style multi-cluster shade tree
     const leafMats = [mat.leaf1, mat.leaf2, mat.leaf3];
     const makeShadeTree = (x, z, targetScale = 1) => {
       const g = new THREE.Group();
@@ -1038,7 +993,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     ];
     trees.forEach((tr) => root.add(tr));
 
-    // Flowering tropical garden shrubs (bougainvillea / hibiscus pops of color)
     const gardenGroup = new THREE.Group();
     addBox(3.4, 0.05, 0.9, mat.earth, -2.95, 0.025, 5.85, gardenGroup);
     const shrubs = [];
@@ -1067,7 +1021,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       shrubs.push(sg);
     });
 
-    // Terracotta balcony planter pots
     const planters = [];
     [-2.4, 0.25].forEach((px) => {
       const pg = new THREE.Group();
@@ -1088,7 +1041,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
 
     // ── Apply animation state for progress p (0 → 1) ────────
     const applyStageState = (p, timeSec) => {
-      // Stage 1: Foundation
       const plinthT = easeOutCubic(smooth(-0.08, 0.18, p));
       plinthGroup.position.y = lerp(-0.36, 0, plinthT);
       plinthGroup.scale.y = lerp(0.45, 1, plinthT);
@@ -1096,7 +1048,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       mat.vasthuLine.opacity = 0.68 * vasthuVis;
       vasthuLines.visible = vasthuVis > 0.02;
 
-      // Stage 2: Structure
       const gfColT = easeOutCubic(smooth(0.18, 0.3, p));
       gfColsGroup.visible = gfColT > 0.005;
       gfColsGroup.scale.y = Math.max(0.001, gfColT);
@@ -1129,7 +1080,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       scaffoldGroup.visible = scafPresence > 0.01;
       scaffoldGroup.scale.y = Math.max(0.001, scafPresence);
 
-      // Stage 3: Elevation
       const roofT = easeOutCubic(smooth(0.49, 0.62, p));
       roofGroup.visible = roofT > 0.005;
       roofGroup.position.y = lerp(1.5, 0, roofT);
@@ -1157,7 +1107,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       compoundGroup.position.y = lerp(-0.55, 0, compT);
       compoundGroup.scale.y = Math.max(0.001, compT);
 
-      // Stage 4: Handover / Your Home
       const doorT = easeOutCubic(smooth(0.71, 0.81, p));
       doorGroup.visible = doorT > 0.005;
       doorGroup.position.z = lerp(-0.35, 0, doorT);
@@ -1180,8 +1129,7 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       gardenGroup.visible = gardT > 0.005;
       shrubs.forEach((sg, i) => {
         const st = smooth(0.78 + (i % 4) * 0.02, 0.89 + (i % 4) * 0.02, p);
-        const e = st > 0 ? easeOutBack(st) : 0.001;
-        sg.scale.setScalar(e);
+        sg.scale.setScalar(st > 0 ? easeOutBack(st) : 0.001);
       });
       planters.forEach((pg, i) => {
         const pt = easeOutCubic(smooth(0.81 + i * 0.03, 0.91 + i * 0.03, p));
@@ -1189,7 +1137,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
         pg.position.y = lerp(0.35, 0, pt);
       });
 
-      // Warm evening lantern & interior glow at handover
       const glowT = smooth(0.76, 0.96, p);
       porchLight.intensity = lerp(0, 7.0, glowT);
       mat.bulb.emissiveIntensity = lerp(0.08, 2.0, glowT);
@@ -1253,7 +1200,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     window.addEventListener('pointerup', endDrag, { passive: true });
     window.addEventListener('pointercancel', endDrag, { passive: true });
 
-    // ── Responsive sizing ───────────────────────────────────
     let aspect = 1;
     const resize = () => {
       const w = mount.clientWidth || 600;
@@ -1290,7 +1236,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     updateCamera(initialP, 0);
     renderer.render(scene, camera);
 
-    // ── Animation loop (pauses when off-screen) ─────────────
     let raf = 0;
     let visible = true;
     let smoothedP = initialP;
@@ -1343,7 +1288,7 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       className="house3d"
       ref={mountRef}
       role="img"
-      aria-label="Interactive 3D architectural model of a Tamil Nadu style two-storey residence with Mangalore clay tile roofs, thinnai portico, Chettinad pillars, kolam threshold, and coconut palms. Builds up as you scroll; drag horizontally to rotate."
+      aria-label="Interactive 3D architectural model of a modern Tamil Nadu style two-storey residence with Mangalore clay tile roofs, thinnai portico, Chettinad pillars, kolam threshold, and coconut palms. Builds up as you scroll; drag horizontally to rotate."
     />
   );
 }

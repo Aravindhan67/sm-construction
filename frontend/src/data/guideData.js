@@ -3,45 +3,6 @@
 // Zero invented testimonials, awards, counts, or client claims.
 // ─────────────────────────────────────────────────────────────
 
-export const homeExploreCards = [
-  {
-    to: '/about',
-    tag: 'Who we are',
-    title: 'Meet R. Siva & our approach',
-    text: 'Why one responsible person overseeing design, Vasthu and building makes your home journey calmer.',
-  },
-  {
-    to: '/services',
-    tag: 'Capabilities',
-    title: 'Architectural design to renovation',
-    text: 'Residential homes, commercial buildings, Vasthu floor plans, promoting and home extensions.',
-  },
-  {
-    to: '/packages',
-    tag: 'Pricing',
-    title: 'Four clear ₹/sq.ft packages',
-    text: 'Compare Basic, Standard, Premium and Luxury side by side before you commit.',
-  },
-  {
-    to: '/calculator',
-    tag: 'Planning tool',
-    title: 'Estimate your home cost',
-    text: 'Try quick 1 BHK, 2 BHK, 3 BHK or Duplex presets and see a realistic planning breakdown.',
-  },
-  {
-    to: '/process',
-    tag: 'Step by step',
-    title: 'How we build with you',
-    text: 'A simple five-step path from your first phone call to walking through your finished home.',
-  },
-  {
-    to: '/gallery',
-    tag: 'Inspiration',
-    title: 'Warm home & building styles',
-    text: 'Explore contemporary elevations, Vasthu planning, commercial spaces and home renovations.',
-  },
-];
-
 export const coreValues = [
   {
     title: 'Plain-language updates',
@@ -187,37 +148,6 @@ export const homeownerChecklist = [
   },
 ];
 
-export const homeConfigurations = [
-  {
-    type: '1 BHK Compact',
-    area: 750,
-    plot: 'Approx. 20×40 ft plot',
-    rooms: 'Living, kitchen, 1 bedroom, 1 bathroom, bike/compact parking',
-    fit: 'Small families, elders or rental portion',
-  },
-  {
-    type: '2 BHK Family',
-    area: 1100,
-    plot: 'Approx. 25×45 or 30×40 ft plot',
-    rooms: 'Living & dining, kitchen, pooja, 2 bedrooms, 2 bathrooms, parking',
-    fit: 'Balanced layout for everyday family living',
-  },
-  {
-    type: '3 BHK Spacious',
-    area: 1600,
-    plot: 'Approx. 30×50 or 40×40 ft plot',
-    rooms: 'Hall, dining, kitchen + utility, pooja, 3 bedrooms, 3 baths, car park',
-    fit: 'Growing families wanting generous storage and airflow',
-  },
-  {
-    type: 'Duplex (G+1)',
-    area: 2400,
-    plot: 'Approx. 30×50 ft plot (1,200 + 1,200)',
-    rooms: 'Ground living/kitchen/guest room + upper family lounge, balconies & bedrooms',
-    fit: 'Multi-generational living or future expansion',
-  },
-];
-
 export const climateTips = [
   {
     title: 'Heat & cross-ventilation',
@@ -337,13 +267,6 @@ export const qualityCheckpoints = [
     text: 'Testing every tap, switch, door latch, window slide and floor slope together before closing the project.',
   },
 ];
-
-export const galleryFeatures = {
-  'Contemporary elevation': ['Balanced vertical & horizontal fins', 'Practical sunshades & balcony depth', 'Warm, low-maintenance exterior palette'],
-  'Vasthu floor planning': ['Directional entrance, kitchen & pooja', 'Unobstructed cross-ventilation paths', 'Zero-waste corridor layouts'],
-  'Shops & commercial spaces': ['Wide clear storefront spans', 'Heavy-duty floor & washroom planning', 'Clean signage & lighting readiness'],
-  'Renovation & extensions': ['G+1 vertical load assessment', 'Modernized elevation & glazing', 'Refreshed electrical, plumbing & paint'],
-};
 
 export const designDecisions = [
   {

@@ -84,7 +84,7 @@ export default function Reviews() {
         name: '',
         location: '',
         projectType: '2 BHK Residence',
-        packageUsed: packages[0]?.name || 'Premium Plus',
+        packageUsed: packages[0]?.name || 'Premium',
         rating: 5,
         quote: '',
       });
@@ -229,12 +229,7 @@ export default function Reviews() {
           </>
         ) : (
           <div className="review-empty">
-            <h3>No published reviews yet</h3>
-            <p>
-              We only display genuine client feedback — never invented testimonials.
-              If you have built or planned a project with S.M Engineering &amp; Construction,
-              share your experience using the button above.
-            </p>
+            <p>No published reviews yet. Built with us? Share your feedback using the button above.</p>
           </div>
         )}
       </div>

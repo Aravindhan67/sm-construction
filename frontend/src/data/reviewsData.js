@@ -9,7 +9,7 @@
 //   name: 'Client Name',
 //   location: 'Thirukazhukundram',
 //   projectType: '2 BHK Residence',
-//   packageUsed: 'Premium Plus',
+//   packageUsed: 'Premium',
 //   rating: 5,
 //   date: 'December 2026',
 //   quote: 'Full review text from the homeowner...',
