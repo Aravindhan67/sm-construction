@@ -18,13 +18,31 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(
-  cors({
-    origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
-      .split(',')
-      .map((origin) => origin.trim().replace(/\/+$/, '')),
-  }),
-);
+const defaultOrigins = [
+  'https://smtkm.com',
+  'https://www.smtkm.com',
+  'http://localhost:5173',
+];
+const envOrigins = (process.env.CLIENT_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin) return callback(null, true);
+    const normalized = origin.trim().replace(/\/+$/, '');
+    if (allowedOrigins.includes(normalized)) return callback(null, true);
+    return callback(null, false);
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '64kb' }));
 
 app.get('/api/health', (req, res) => {

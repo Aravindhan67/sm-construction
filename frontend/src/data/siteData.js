@@ -15,7 +15,7 @@ export const client = {
   phoneHref: '+919842535297',
   whatsapp: '919842535297',
   email: 'sivark2010@gmail.com',
-  website: 'www.smengineeringtkm.com',
+  website: 'www.smtkm.com',
   // Transliterated from the Tamil address on the client banner.
   // Please confirm the exact spelling with the client before launch.
   address: 'Bharathiyar Street, Kothimangalam, Thirukazhukundram Bypass – 603 109',
