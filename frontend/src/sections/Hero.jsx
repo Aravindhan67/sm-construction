@@ -102,15 +102,20 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
+    let lastColorP = -1;
+
     const applyVisuals = (p) => {
       const sticky = stickyRef.current;
       if (!sticky) return;
 
-      const pal = samplePalette(p);
-      sticky.style.setProperty('--hero-bg', `rgb(${pal.bg[0]}, ${pal.bg[1]}, ${pal.bg[2]})`);
-      sticky.style.setProperty('--hero-glow', `rgb(${pal.glow[0]}, ${pal.glow[1]}, ${pal.glow[2]})`);
-      sticky.style.setProperty('--hero-accent', `rgb(${pal.accent[0]}, ${pal.accent[1]}, ${pal.accent[2]})`);
-      sticky.style.setProperty('--hero-word-rgb', `${pal.word[0]}, ${pal.word[1]}, ${pal.word[2]}`);
+      if (Math.abs(p - lastColorP) > 0.004 || lastColorP < 0) {
+        lastColorP = p;
+        const pal = samplePalette(p);
+        sticky.style.setProperty('--hero-bg', `rgb(${pal.bg[0]}, ${pal.bg[1]}, ${pal.bg[2]})`);
+        sticky.style.setProperty('--hero-glow', `rgb(${pal.glow[0]}, ${pal.glow[1]}, ${pal.glow[2]})`);
+        sticky.style.setProperty('--hero-accent', `rgb(${pal.accent[0]}, ${pal.accent[1]}, ${pal.accent[2]})`);
+        sticky.style.setProperty('--hero-word-rgb', `${pal.word[0]}, ${pal.word[1]}, ${pal.word[2]}`);
+      }
 
       if (progressFillRef.current) {
         progressFillRef.current.style.transform = `scaleX(${Math.max(0.04, clamp01(p))})`;
@@ -122,11 +127,12 @@ export default function Hero() {
         scrollCueRef.current.style.transform = `translate3d(0, ${(1 - cueOpacity) * 10}px, 0)`;
       }
 
+      const activeIdx = getStageIndex(p);
       for (let i = 0; i < 4; i += 1) {
         const w = reducedMotion ? (i === 3 ? 1 : 0) : stageWeight(i, p);
         const wordEl = wordRefs.current[i];
         if (wordEl) {
-          const offsetDir = i < getStageIndex(p) ? -28 : i > getStageIndex(p) ? 28 : 0;
+          const offsetDir = i < activeIdx ? -28 : i > activeIdx ? 28 : 0;
           const yShift = (1 - w) * offsetDir;
           wordEl.style.opacity = w.toFixed(3);
           wordEl.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0) scale(${(0.97 + w * 0.03).toFixed(3)})`;
@@ -141,7 +147,7 @@ export default function Hero() {
         }
       }
 
-      const stageIdx = reducedMotion ? 3 : getStageIndex(p);
+      const stageIdx = reducedMotion ? 3 : activeIdx;
       if (stageIdx !== lastStageRef.current) {
         lastStageRef.current = stageIdx;
         setActiveStage(stageIdx);
@@ -154,33 +160,40 @@ export default function Hero() {
       return undefined;
     }
 
+    // Cache layout metrics outside scroll handler to avoid forced reflows/jank
+    let cachedNavOffset = 72;
+    let cachedScrollable = 1;
+    let cachedSectionTop = 0;
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+
+    const measure = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+      cachedNavOffset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-offset')) || 72;
+      const stickyH = stickyRef.current?.offsetHeight || window.innerHeight;
+      cachedScrollable = Math.max(1, section.offsetHeight - stickyH);
+      cachedSectionTop = section.getBoundingClientRect().top + (window.scrollY || 0);
+    };
+
+    const computeTarget = () => {
+      const passed = (window.scrollY || 0) + cachedNavOffset - cachedSectionTop;
+      return clamp01(passed / cachedScrollable);
+    };
+
     let targetP = 0;
     let currentP = 0;
     let raf = 0;
     let isTicking = false;
 
-    const computeTarget = () => {
-      const section = sectionRef.current;
-      if (!section) return 0;
-      const rect = section.getBoundingClientRect();
-      const stickyH = stickyRef.current?.offsetHeight || window.innerHeight;
-      const scrollable = Math.max(1, section.offsetHeight - stickyH);
-      const navOffset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-offset')) || 72;
-      const passed = navOffset - rect.top;
-      return clamp01(passed / scrollable);
-    };
-
     const tick = () => {
       const diff = targetP - currentP;
-      if (Math.abs(diff) < 0.0006) {
+      if (isCoarse || Math.abs(diff) < 0.0008) {
         currentP = targetP;
-        progressRef.current = currentP;
         applyVisuals(currentP);
         isTicking = false;
         return;
       }
-      currentP += diff * 0.14;
-      progressRef.current = currentP;
+      currentP += diff * 0.24;
       applyVisuals(currentP);
       raf = requestAnimationFrame(tick);
     };
@@ -194,17 +207,21 @@ export default function Hero() {
 
     const onScroll = () => {
       targetP = computeTarget();
+      // Feed targetP directly to House3D so there's only ONE smooth damp (zero double lag)
+      progressRef.current = targetP;
       requestTick();
     };
 
     const onResize = () => {
+      measure();
       targetP = computeTarget();
       currentP = targetP;
       progressRef.current = currentP;
+      lastColorP = -1;
       applyVisuals(currentP);
     };
 
-    // Initial synchronous paint
+    measure();
     targetP = computeTarget();
     currentP = targetP;
     progressRef.current = currentP;

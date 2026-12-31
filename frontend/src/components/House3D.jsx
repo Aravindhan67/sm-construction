@@ -345,16 +345,17 @@ export default function House3D({ progressRef, reducedMotion = false }) {
 
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 140);
 
+    const isMobile = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isMobile,
       alpha: true,
       powerPreference: 'high-performance',
     });
-    const getMaxDpr = () => (window.innerWidth < 768 ? 1.5 : 2);
+    const getMaxDpr = () => (window.innerWidth < 768 ? 1.25 : 2);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, getMaxDpr()));
     renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = isMobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -374,7 +375,8 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     const sun = new THREE.DirectionalLight(0xffedd0, 2.65);
     sun.position.set(11, 15, 10);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    const shadowSize = isMobile ? 1024 : 2048;
+    sun.shadow.mapSize.set(shadowSize, shadowSize);
     sun.shadow.camera.left = -13;
     sun.shadow.camera.right = 13;
     sun.shadow.camera.top = 13;
@@ -454,14 +456,12 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       rcc: new THREE.MeshStandardMaterial({ color: 0x878580, roughness: 0.88 }),
       coping: new THREE.MeshStandardMaterial({ color: 0xd5d1c8, roughness: 0.84 }),
       brass: new THREE.MeshStandardMaterial({ color: 0xc99c4e, roughness: 0.24, metalness: 0.88 }),
-      glass: new THREE.MeshPhysicalMaterial({
-        color: 0x7e9da8,
-        metalness: 0.1,
-        roughness: 0.06,
-        transmission: 0.34,
+      glass: new THREE.MeshStandardMaterial({
+        color: 0x6f92a0,
+        metalness: 0.35,
+        roughness: 0.08,
         transparent: true,
-        opacity: 0.82,
-        reflectivity: 0.92,
+        opacity: 0.72,
       }),
       interiorWarm: new THREE.MeshStandardMaterial({
         color: 0xf4dfbd,
@@ -1209,6 +1209,7 @@ export default function House3D({ progressRef, reducedMotion = false }) {
       renderer.setSize(w, h);
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
+      needsRender = true;
     };
     resize();
     const resizeObserver = new ResizeObserver(resize);
@@ -1239,12 +1240,19 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     let raf = 0;
     let visible = true;
     let smoothedP = initialP;
+    let needsRender = true;
+    let lastRenderedP = initialP;
+    let lastRenderedYaw = 0;
     const startTime = performance.now();
 
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible) needsRender = true;
     });
     visibility.observe(mount);
+
+    const dampP = isMobile ? 0.34 : 0.2;
+    const dampYaw = isMobile ? 0.28 : 0.16;
 
     const animate = (now) => {
       raf = requestAnimationFrame(animate);
@@ -1252,9 +1260,34 @@ export default function House3D({ progressRef, reducedMotion = false }) {
 
       const timeSec = (now - startTime) * 0.001;
       const targetP = reducedMotion ? 1 : (progressRef?.current ?? 0);
-      smoothedP += (targetP - smoothedP) * (reducedMotion ? 1 : 0.14);
-      currentDragYaw += (targetDragYaw - currentDragYaw) * 0.12;
+      const pDiff = targetP - smoothedP;
+      const yawDiff = targetDragYaw - currentDragYaw;
 
+      if (Math.abs(pDiff) > 0.0004) {
+        smoothedP += pDiff * (reducedMotion ? 1 : dampP);
+      } else {
+        smoothedP = targetP;
+      }
+
+      if (Math.abs(yawDiff) > 0.0004) {
+        currentDragYaw += yawDiff * dampYaw;
+      } else {
+        currentDragYaw = targetDragYaw;
+      }
+
+      const animating =
+        needsRender ||
+        dragging ||
+        Math.abs(smoothedP - lastRenderedP) > 0.0003 ||
+        Math.abs(currentDragYaw - lastRenderedYaw) > 0.0003 ||
+        (!isMobile && !reducedMotion && smoothedP > 0.84) ||
+        (!isMobile && !reducedMotion && smoothedP > 0.18 && smoothedP < 0.6);
+
+      if (!animating) return;
+
+      needsRender = false;
+      lastRenderedP = smoothedP;
+      lastRenderedYaw = currentDragYaw;
       applyStageState(smoothedP, timeSec);
       updateCamera(smoothedP, timeSec);
       renderer.render(scene, camera);

@@ -327,6 +327,8 @@ p:last-child { margin-bottom: 0; }
   position: absolute;
   inset: 0;
   z-index: 2;
+  will-change: transform;
+  transform: translateZ(0);
 }
 .house3d {
   position: absolute;
@@ -1608,7 +1610,20 @@ p:last-child { margin-bottom: 0; }
   .nav-links .btn { margin-top: 0.6rem; width: 100%; min-height: 46px; }
 
   .about-grid, .home-story-grid, .calc-grid, .contact-grid, .detail-hero { grid-template-columns: 1fr; }
-  .hero-sticky { min-height: 480px; }
+  .hero-sticky {
+    min-height: 480px;
+    /* Drop expensive SVG noise filter on mobile GPUs during sticky scrolling */
+    background-image: radial-gradient(ellipse 68% 58% at 50% 48%, var(--hero-glow, rgb(251, 246, 236)) 0%, transparent 72%);
+    background-size: 100% 100%;
+  }
+  /* Avoid expensive backdrop-filter blur readbacks over a live WebGL canvas on touch devices */
+  .hero-stage-pill,
+  .hero-price-badge,
+  .hero-progress-controls {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.94);
+  }
   .hero-hud-bottom { flex-direction: column; align-items: stretch; gap: 0.8rem; }
   .hero-caption-stack { flex: none; max-width: 100%; }
   .hero-progress-wrap { align-items: stretch; }
@@ -1644,7 +1659,7 @@ p:last-child { margin-bottom: 0; }
 
 /* Phones (≤640px): crisp single-column flow, no iOS input zoom */
 @media (max-width: 640px) {
-  .hero-story { height: 340vh; }
+  .hero-story { height: 280svh; }
   .hero-sticky { min-height: 450px; }
   .hero-big-word { font-size: clamp(2.35rem, 12.6vw, 4.6rem); }
   .hero-big-word.is-final { font-size: clamp(2.35rem, 12.2vw, 4.5rem); }
