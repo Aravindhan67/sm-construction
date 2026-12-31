@@ -1201,6 +1201,7 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     window.addEventListener('pointercancel', endDrag, { passive: true });
 
     let aspect = 1;
+    let needsRender = true;
     const resize = () => {
       const w = mount.clientWidth || 600;
       const h = mount.clientHeight || 420;
@@ -1240,7 +1241,6 @@ export default function House3D({ progressRef, reducedMotion = false }) {
     let raf = 0;
     let visible = true;
     let smoothedP = initialP;
-    let needsRender = true;
     let lastRenderedP = initialP;
     let lastRenderedYaw = 0;
     const startTime = performance.now();

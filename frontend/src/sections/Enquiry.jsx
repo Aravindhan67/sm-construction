@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
+import TouchMap from '../components/TouchMap.jsx';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { afterEnquirySteps, faqs } from '../data/guideData.js';
 import { indianNumber, whatsappLink } from '../utils/format.js';
@@ -180,12 +181,9 @@ export default function Enquiry({ packageId }) {
             </a>
           </div>
           <div className="map-frame">
-            <iframe
-              title={`${client.name} office location map`}
-              src={client.mapEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
+            <TouchMap
+              label={client.shortName || client.name}
+              mapUrl={client.mapUrl}
             />
           </div>
         </div>

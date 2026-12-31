@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { useLang } from '../context/LangContext.jsx';
 import { Link } from '../hooks/useRouter.js';
@@ -6,6 +6,22 @@ import { indianNumber } from '../utils/format.js';
 
 // Lazy-loaded so Three.js doesn't block first paint of the page.
 const House3D = lazy(() => import('../components/House3D.jsx'));
+
+class SceneErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) return this.props.fallback || null;
+    return this.props.children;
+  }
+}
 
 const STAGES_PALETTE = [
   { p: 0.0, bg: [243, 234, 216], glow: [251, 246, 236], accent: [184, 107, 40], word: [152, 98, 44] },
@@ -285,9 +301,11 @@ export default function Hero() {
 
           {/* Layer 2: Transparent Three.js house building up in centre stage */}
           <div className="hero-canvas-layer">
-            <Suspense fallback={<div className="house3d house3d-stage-loading" aria-hidden="true" />}>
-              <House3D progressRef={progressRef} reducedMotion={reducedMotion} />
-            </Suspense>
+            <SceneErrorBoundary fallback={<div className="house3d house3d-stage-loading" aria-hidden="true" />}>
+              <Suspense fallback={<div className="house3d house3d-stage-loading" aria-hidden="true" />}>
+                <House3D progressRef={progressRef} reducedMotion={reducedMotion} />
+              </Suspense>
+            </SceneErrorBoundary>
           </div>
 
           {/* Layer 3: Crisp foreground HUD (eyebrow, Tamil tagline, stage captions, CTAs, progress) */}
